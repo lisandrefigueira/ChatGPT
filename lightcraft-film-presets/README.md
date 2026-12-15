@@ -74,3 +74,24 @@ Para ficar só com as variações mais diferentes entre si de uma pasta de XMP:
 ```
 python3 -I tools/pick_distinct.py FOTO.jpg PASTA_XMP 4
 ```
+
+## Conjunto Claro e Aéreo (`presets/Claro_e_Aereo/`, zip `Lightcraft_Claro_Aereo_Presets.zip`)
+
+20 presets: 10 looks claros, cada um em versão **Limpo** (sem grão) e **Grão 100** (grão fino).
+
+| Look | Característica |
+|---|---|
+| Pastel Aéreo | claro e suave, luzes pêssego, sombras lilás |
+| Creme | branco quente de creme, dourado discreto |
+| Sonho | macio e brilhante, tom rosa-lilás |
+| Branco Limpo | brancos limpos e neutros, cores contidas |
+| Verão Claro | claro e vivo, azuis e verdes frescos |
+| Rosé | tons de pele rosados, romântico |
+| Menta | verde-água fresco |
+| Praia | azul-turquesa e areia quente |
+| Luz Dourada Clara | hora dourada, mas clara |
+| Neve | frio e luminoso, brancos azulados |
+
+São presets que clareiam a foto (exposição e tons médios levantados), então em fotos já muito claras use o slider Amount abaixo de 100.
+
+Para ver na sua foto: `python3 preview/render_preview.py FOTO.jpg preview/out claro`.

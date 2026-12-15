@@ -238,6 +238,87 @@ LOOKS = {
         gray=dict(Red=4, Orange=6, Yellow=2, Green=0, Aqua=-2, Blue=-6, Purple=-2, Magenta=0),
         split=(0, 0, 40, 2, 0), vignette=-6,
     ),
+    # ------------------------------------------------------------ CLARO E AÉREO
+    "pastelaereo": dict(
+        brand="", name="Pastel Aéreo", folder="Claro_e_Aereo", native=100, grains=(0, 100),
+        basic=dict(Exposure2012=0.45, Contrast2012=-10, Highlights2012=-25, Shadows2012=33, Whites2012=16, Blacks2012=18, Texture=-4, Clarity2012=-6, Vibrance=6, Saturation=-8),
+        curve=[(0, 18), (64, 78), (128, 144), (192, 202), (255, 255)],
+        r=[(0, 8), (128, 139), (255, 255)], g=[(0, 6), (128, 136), (255, 252)], b=[(0, 16), (128, 136), (255, 248)],
+        hsl=dict(Red=(0, -8, 8), Orange=(-2, -4, 12), Yellow=(-6, -14, 10), Green=(8, -22, 8), Aqua=(6, -10, 10), Blue=(4, -14, 8), Purple=(0, -6, 6), Magenta=(0, -4, 8)),
+        split=(250, 8, 25, 10, 10), vignette=0,
+    ),
+    "creme": dict(
+        brand="", name="Creme", folder="Claro_e_Aereo", native=100, grains=(0, 100),
+        basic=dict(Exposure2012=0.40, Contrast2012=-6, Highlights2012=-24, Shadows2012=28, Whites2012=14, Blacks2012=14, Texture=-2, Clarity2012=-4, Vibrance=6, Saturation=-6),
+        curve=[(0, 14), (64, 74), (128, 142), (192, 202), (255, 255)],
+        r=[(0, 6), (128, 141), (255, 255)], g=[(0, 4), (128, 137), (255, 252)], b=[(0, 6), (128, 128), (255, 238)],
+        hsl=dict(Red=(0, -4, 6), Orange=(-2, 6, 10), Yellow=(-8, -6, 8), Green=(-12, -18, 6), Aqua=(-4, -12, 4), Blue=(0, -16, 2), Purple=(0, -8, 0), Magenta=(0, -6, 4)),
+        split=(30, 6, 45, 14, 15), vignette=0,
+    ),
+    "sonho": dict(
+        brand="", name="Sonho", folder="Claro_e_Aereo", native=100, grains=(0, 100),
+        basic=dict(Exposure2012=0.40, Contrast2012=-14, Highlights2012=-20, Shadows2012=36, Whites2012=10, Blacks2012=22, Texture=-10, Clarity2012=-14, Vibrance=4, Saturation=-10),
+        curve=[(0, 22), (64, 82), (128, 146), (192, 204), (255, 252)],
+        r=[(0, 12), (128, 142), (255, 255)], g=[(0, 6), (128, 134), (255, 246)], b=[(0, 18), (128, 140), (255, 250)],
+        hsl=dict(Red=(-2, -6, 8), Orange=(-2, -4, 10), Yellow=(-8, -12, 8), Green=(8, -20, 6), Aqua=(4, -8, 6), Blue=(2, -10, 6), Purple=(0, 0, 6), Magenta=(-2, 4, 8)),
+        split=(300, 10, 330, 10, 0), vignette=0,
+    ),
+    "brancolimpo": dict(
+        brand="", name="Branco Limpo", folder="Claro_e_Aereo", native=100, grains=(0, 100),
+        basic=dict(Exposure2012=0.45, Contrast2012=4, Highlights2012=-22, Shadows2012=24, Whites2012=20, Blacks2012=4, Texture=4, Clarity2012=0, Vibrance=0, Saturation=-12),
+        curve=[(0, 8), (64, 70), (128, 142), (192, 204), (255, 255)],
+        r=[(0, 4), (128, 135), (255, 255)], g=[(0, 4), (128, 136), (255, 255)], b=[(0, 8), (128, 139), (255, 255)],
+        hsl=dict(Red=(0, -4, 4), Orange=(-2, -8, 6), Yellow=(-6, -18, 6), Green=(0, -26, 4), Aqua=(0, -20, 6), Blue=(0, -18, 2), Purple=(0, -12, 0), Magenta=(0, -10, 0)),
+        split=(210, 3, 0, 0, 0), vignette=0,
+    ),
+    "veraoclaro": dict(
+        brand="", name="Verão Claro", folder="Claro_e_Aereo", native=100, grains=(0, 100),
+        basic=dict(Exposure2012=0.40, Contrast2012=4, Highlights2012=-24, Shadows2012=26, Whites2012=16, Blacks2012=4, Texture=0, Clarity2012=2, Vibrance=16, Saturation=4),
+        curve=[(0, 10), (64, 72), (128, 142), (192, 204), (255, 255)],
+        r=[(0, 4), (128, 140), (255, 255)], g=[(0, 6), (128, 138), (255, 254)], b=[(0, 10), (128, 134), (255, 250)],
+        hsl=dict(Red=(2, 2, 4), Orange=(-2, 6, 8), Yellow=(-6, 0, 8), Green=(6, 6, 6), Aqua=(8, 10, 2), Blue=(2, 12, -2), Purple=(0, 0, 0), Magenta=(0, 0, 0)),
+        split=(190, 6, 50, 12, 10), vignette=0,
+    ),
+    "rose": dict(
+        brand="", name="Rosé", folder="Claro_e_Aereo", native=100, grains=(0, 100),
+        basic=dict(Exposure2012=0.40, Contrast2012=-6, Highlights2012=-24, Shadows2012=28, Whites2012=14, Blacks2012=14, Texture=0, Clarity2012=-6, Vibrance=4, Saturation=-6),
+        curve=[(0, 16), (64, 76), (128, 144), (192, 204), (255, 254)],
+        r=[(0, 8), (128, 142), (255, 255)], g=[(0, 6), (128, 134), (255, 248)], b=[(0, 12), (128, 136), (255, 250)],
+        hsl=dict(Red=(-4, 4, 8), Orange=(-4, -2, 12), Yellow=(-10, -16, 8), Green=(8, -24, 6), Aqua=(4, -12, 6), Blue=(-4, -10, 4), Purple=(0, 0, 6), Magenta=(-4, 6, 8)),
+        split=(330, 8, 20, 10, 10), vignette=0,
+    ),
+    "menta": dict(
+        brand="", name="Menta", folder="Claro_e_Aereo", native=100, grains=(0, 100),
+        basic=dict(Exposure2012=0.40, Contrast2012=-4, Highlights2012=-22, Shadows2012=28, Whites2012=16, Blacks2012=10, Texture=0, Clarity2012=-2, Vibrance=8, Saturation=-6),
+        curve=[(0, 12), (64, 72), (128, 142), (192, 204), (255, 255)],
+        r=[(0, 4), (128, 132), (255, 252)], g=[(0, 10), (128, 142), (255, 255)], b=[(0, 12), (128, 138), (255, 252)],
+        hsl=dict(Red=(0, -8, 6), Orange=(0, -4, 10), Yellow=(8, -6, 8), Green=(-8, 8, 6), Aqua=(0, 10, 8), Blue=(0, -4, 4), Purple=(0, 0, 0), Magenta=(0, 0, 0)),
+        split=(170, 8, 100, 6, -5), vignette=0,
+    ),
+    "praia": dict(
+        brand="", name="Praia", folder="Claro_e_Aereo", native=100, grains=(0, 100),
+        basic=dict(Exposure2012=0.45, Contrast2012=2, Highlights2012=-26, Shadows2012=26, Whites2012=18, Blacks2012=8, Texture=0, Clarity2012=0, Vibrance=12, Saturation=2),
+        curve=[(0, 10), (64, 72), (128, 142), (192, 204), (255, 255)],
+        r=[(0, 4), (128, 136), (255, 254)], g=[(0, 8), (128, 139), (255, 255)], b=[(0, 12), (128, 139), (255, 252)],
+        hsl=dict(Red=(0, 0, 6), Orange=(-2, 0, 10), Yellow=(-4, -4, 10), Green=(14, -8, 4), Aqua=(-6, 14, 2), Blue=(-4, 14, -4), Purple=(0, 0, 0), Magenta=(0, 0, 0)),
+        split=(195, 8, 45, 10, 10), vignette=0,
+    ),
+    "luzdourada": dict(
+        brand="", name="Luz Dourada Clara", folder="Claro_e_Aereo", native=100, grains=(0, 100),
+        basic=dict(Exposure2012=0.40, Contrast2012=-2, Highlights2012=-26, Shadows2012=26, Whites2012=14, Blacks2012=10, Texture=0, Clarity2012=-2, Vibrance=10, Saturation=0),
+        curve=[(0, 12), (64, 74), (128, 142), (192, 202), (255, 254)],
+        r=[(0, 6), (128, 142), (255, 255)], g=[(0, 4), (128, 136), (255, 250)], b=[(0, 8), (128, 128), (255, 232)],
+        hsl=dict(Red=(2, 2, 6), Orange=(-4, 8, 10), Yellow=(-10, 4, 8), Green=(-10, -10, 4), Aqua=(-4, -10, 2), Blue=(0, -12, 0), Purple=(0, 0, 0), Magenta=(0, 0, 0)),
+        split=(30, 8, 42, 18, 20), vignette=0,
+    ),
+    "neve": dict(
+        brand="", name="Neve", folder="Claro_e_Aereo", native=100, grains=(0, 100),
+        basic=dict(Exposure2012=0.45, Contrast2012=2, Highlights2012=-20, Shadows2012=24, Whites2012=20, Blacks2012=6, Texture=0, Clarity2012=2, Vibrance=0, Saturation=-14),
+        curve=[(0, 10), (64, 72), (128, 142), (192, 206), (255, 255)],
+        r=[(0, 4), (128, 132), (255, 252)], g=[(0, 8), (128, 137), (255, 254)], b=[(0, 14), (128, 142), (255, 255)],
+        hsl=dict(Red=(0, 0, 0), Orange=(0, -10, 8), Yellow=(-4, -22, 6), Green=(4, -26, 4), Aqua=(4, -6, 6), Blue=(0, -4, 6), Purple=(0, 0, 0), Magenta=(0, 0, 0)),
+        split=(215, 8, 200, 4, 0), vignette=0,
+    ),
 }
 
 HSL_ORDER = ["Red", "Orange", "Yellow", "Green", "Aqua", "Blue", "Purple", "Magenta"]
@@ -260,11 +341,12 @@ def build_xmp(look, iso, grain_only=False):
         short = f"Grão ISO {iso}"
         sort = f"zz-grain-{iso}"
     else:
-        title = f"{look['brand']} {look['name']} · Grão {iso}"
-        short = f"{look['name']} · {iso}"
-        sort = f"{look['brand']}-{look['name']}-{iso:04d}"
+        label = "Limpo" if iso == 0 else f"Grão {iso}"
+        title = " ".join(x for x in (look["brand"], look["name"]) if x) + f" · {label}"
+        short = f"{look['name']} · {label.replace('Grão ', '')}"
+        sort = f"{look['brand'] or 'zz'}-{look['name']}-{iso:04d}"
     pid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"lightcraft-film/{key}/{iso}")).upper()
-    amt, size, freq = GRAIN[iso]
+    amt, size, freq = GRAIN.get(iso, (0, 25, 50))  # iso 0 = sem grão (versão limpa)
     attrs = []
     bw = bool(look and look.get("bw"))
 
@@ -347,7 +429,9 @@ def main():
             xml, title = build_xmp(look, iso)
             d = os.path.join(OUT, "presets", look["folder"])
             os.makedirs(d, exist_ok=True)
-            fn = f"{look['brand']}_{look['name']}_Grao{iso}.xmp".replace(" ", "_").replace("&", "e")
+            suffix = "Limpo" if iso == 0 else f"Grao{iso}"
+            parts = [x for x in (look["brand"], look["name"]) if x]
+            fn = ("_".join(parts) + f"_{suffix}.xmp").replace(" ", "_").replace("&", "e")
             fn = unicodedata.normalize("NFKD", fn).encode("ascii", "ignore").decode()
             path = os.path.join(d, fn)
             with open(path, "w", encoding="utf-8") as f:
@@ -361,10 +445,11 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(xml)
         created.append(path)
-    extra = ("Vintage", "Cine_e_PB")
+    extra = ("Vintage", "Cine_e_PB", "Claro_e_Aereo")
     for zname, keep in (("Lightcraft_Film_Presets.zip", lambda d: d not in extra),
                         ("Lightcraft_Vintage_Presets.zip", lambda d: d == "Vintage"),
-                        ("Lightcraft_Cine_PB_Presets.zip", lambda d: d == "Cine_e_PB")):
+                        ("Lightcraft_Cine_PB_Presets.zip", lambda d: d == "Cine_e_PB"),
+                        ("Lightcraft_Claro_Aereo_Presets.zip", lambda d: d == "Claro_e_Aereo")):
         zpath = os.path.join(OUT, zname)
         with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
             for p in created:

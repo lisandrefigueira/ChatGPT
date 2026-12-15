@@ -356,8 +356,26 @@ def main_cine(photo, outdir):
     sheet(cells, 4).save(os.path.join(outdir, "grain_comparison_cine_pb.jpg"), quality=92)
 
 
+def main_claro(photo, outdir):
+    os.makedirs(outdir, exist_ok=True)
+    src = np.asarray(Image.open(photo).convert("RGB"), dtype=np.float32) / 255.0
+    names = ["Pastel_Aereo", "Creme", "Sonho", "Branco_Limpo", "Verao_Claro", "Rose",
+             "Menta", "Praia", "Luz_Dourada_Clara", "Neve"]
+    tiles = [tile(src, "Original", 330, "sem preset")]
+    for n in names:
+        f = os.path.join(PRESETS, "Claro_e_Aereo", f"{n}_Limpo.xmp")
+        p = load_xmp(f)
+        res = apply_preset(src, p)
+        tiles.append(tile(res, p["_name"].replace(" · Limpo", ""), 330, "limpo"))
+        Image.fromarray((res * 255 + 0.5).astype(np.uint8)).save(
+            os.path.join(outdir, "full_" + os.path.basename(f).replace(".xmp", ".jpg")), quality=90)
+    sheet(tiles, 4).save(os.path.join(outdir, "contact_sheet_claro.jpg"), quality=92)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 3 and sys.argv[3] == "cine":
+    if len(sys.argv) > 3 and sys.argv[3] == "claro":
+        main_claro(sys.argv[1], sys.argv[2])
+    elif len(sys.argv) > 3 and sys.argv[3] == "cine":
         main_cine(sys.argv[1], sys.argv[2])
     elif len(sys.argv) > 3 and sys.argv[3] == "vintage":
         main_vintage(sys.argv[1], sys.argv[2])
