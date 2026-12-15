@@ -99,9 +99,9 @@ LOOKS = {
     ),
     "trix400": dict(
         brand="Kodak", name="Tri-X 400 P&B", folder="Kodak", native=400, bw=True,
-        basic=dict(Exposure2012=0.05, Contrast2012=24, Highlights2012=-12, Shadows2012=8,
-                   Whites2012=8, Blacks2012=-10, Texture=6, Clarity2012=10, Vibrance=0, Saturation=0),
-        curve=[(0, 6), (48, 36), (128, 128), (208, 222), (255, 252)],
+        basic=dict(Exposure2012=0.05, Contrast2012=14, Highlights2012=-20, Shadows2012=14,
+                   Whites2012=-2, Blacks2012=-4, Texture=3, Clarity2012=5, Vibrance=0, Saturation=0),
+        curve=[(0, 8), (48, 40), (128, 128), (208, 216), (255, 248)],
         r=None, g=None, b=None,
         gray=dict(Red=10, Orange=14, Yellow=6, Green=-6, Aqua=-10, Blue=-18, Purple=-8, Magenta=0),
         split=(0, 0, 40, 4, 0), vignette=-14,

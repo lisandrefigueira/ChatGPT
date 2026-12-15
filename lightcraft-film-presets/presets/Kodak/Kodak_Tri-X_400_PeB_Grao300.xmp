@@ -20,13 +20,13 @@
    crs:HasSettings="True"
    crs:ConvertToGrayscale="True"
    crs:Exposure2012="+0.05"
-   crs:Contrast2012="+24"
-   crs:Highlights2012="-12"
-   crs:Shadows2012="+8"
-   crs:Whites2012="+8"
-   crs:Blacks2012="-10"
-   crs:Texture="+6"
-   crs:Clarity2012="+10"
+   crs:Contrast2012="+14"
+   crs:Highlights2012="-20"
+   crs:Shadows2012="+14"
+   crs:Whites2012="-2"
+   crs:Blacks2012="-4"
+   crs:Texture="+3"
+   crs:Clarity2012="+5"
    crs:Vibrance="+0"
    crs:Saturation="+0"
    crs:GrayMixerRed="+10"
@@ -57,11 +57,11 @@
    <crs:Group><rdf:Alt><rdf:li xml:lang="x-default">Film Analogico</rdf:li></rdf:Alt></crs:Group>
    <crs:ToneCurvePV2012>
     <rdf:Seq>
-     <rdf:li>0, 6</rdf:li>
-     <rdf:li>48, 36</rdf:li>
+     <rdf:li>0, 8</rdf:li>
+     <rdf:li>48, 40</rdf:li>
      <rdf:li>128, 128</rdf:li>
-     <rdf:li>208, 222</rdf:li>
-     <rdf:li>255, 252</rdf:li>
+     <rdf:li>208, 216</rdf:li>
+     <rdf:li>255, 248</rdf:li>
     </rdf:Seq>
    </crs:ToneCurvePV2012>
   </rdf:Description>
