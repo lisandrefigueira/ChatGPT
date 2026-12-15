@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Gera presets XMP (Camera Raw / Lightroom) de filme analógico.
+
+Cada "look" (cor/curvas) é combinado com 3 níveis de grão (ISO 100, 300, 400),
+e há também presets só de grão para empilhar sobre qualquer edição.
+
+Uso:  python3 generate_presets.py        -> cria as pastas ao lado do script
+Para ajustar um look, edite o dicionário LOOKS e rode de novo.
+"""
+import os
+import uuid
+import zipfile
+from xml.sax.saxutils import escape
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+GROUP = "Film Analogico"
+
+# ---- Grão: (Amount, Size, Frequency/Roughness) -----------------------------
+GRAIN = {
+    100: (16, 20, 45),   # fino, quase imperceptível
+    300: (34, 32, 55),   # intermediário, textura visível
+    400: (48, 42, 62),   # clássico de ISO 400, bem presente
+}
+
+# ---- Looks -----------------------------------------------------------------
+# curve: pontos (entrada, saída) 0-255. r/g/b: curvas por canal.
+# hsl: {cor: (matiz, saturação, luminância)} em -100..+100
+# split: (hue_sombra, sat_sombra, hue_luz, sat_luz, balanço)
+LOOKS = {
+    "portra160": dict(
+        brand="Kodak", name="Portra 160", folder="Kodak", native=100,
+        basic=dict(Exposure2012=0.10, Contrast2012=-14, Highlights2012=-22, Shadows2012=22,
+                   Whites2012=-6, Blacks2012=10, Texture=-6, Clarity2012=-8, Vibrance=4, Saturation=-12),
+        curve=[(0, 12), (64, 63), (128, 131), (192, 195), (255, 247)],
+        r=[(0, 6), (128, 130), (255, 255)], g=[(0, 4), (128, 128), (255, 252)], b=[(0, 12), (128, 126), (255, 246)],
+        hsl=dict(Red=(0, -4, 4), Orange=(-2, 2, 10), Yellow=(-6, -14, 4), Green=(-8, -22, 6),
+                 Aqua=(0, -12, 0), Blue=(4, -14, -4), Purple=(0, -10, 0), Magenta=(0, -8, 0)),
+        split=(205, 5, 38, 8, 10), vignette=-6,
+    ),
+    "portra400": dict(
+        brand="Kodak", name="Portra 400", folder="Kodak", native=400,
+        basic=dict(Exposure2012=0.15, Contrast2012=-8, Highlights2012=-26, Shadows2012=20,
+                   Whites2012=-8, Blacks2012=12, Texture=-4, Clarity2012=-5, Vibrance=8, Saturation=-6),
+        curve=[(0, 14), (64, 62), (128, 130), (192, 194), (255, 246)],
+        r=[(0, 5), (128, 132), (255, 255)], g=[(0, 3), (128, 128), (255, 252)], b=[(0, 14), (128, 123), (255, 244)],
+        hsl=dict(Red=(0, -2, 4), Orange=(-3, 4, 10), Yellow=(-8, -12, 4), Green=(-6, -18, 4),
+                 Aqua=(-4, -8, 0), Blue=(4, -10, -6), Purple=(0, -8, 0), Magenta=(0, -6, 0)),
+        split=(200, 6, 40, 10, 10), vignette=-8,
+    ),
+    "gold200": dict(
+        brand="Kodak", name="Gold 200", folder="Kodak", native=100,
+        basic=dict(Exposure2012=0.12, Contrast2012=10, Highlights2012=-18, Shadows2012=14,
+                   Whites2012=6, Blacks2012=-4, Texture=2, Clarity2012=2, Vibrance=12, Saturation=4),
+        curve=[(0, 8), (64, 58), (128, 130), (192, 198), (255, 252)],
+        r=[(0, 4), (128, 136), (255, 255)], g=[(0, 0), (128, 131), (255, 250)], b=[(0, 8), (128, 112), (255, 228)],
+        hsl=dict(Red=(2, 4, 0), Orange=(-4, 8, 6), Yellow=(-10, 10, 4), Green=(-14, -6, 2),
+                 Aqua=(-6, -6, 0), Blue=(0, -8, -8), Purple=(0, -4, 0), Magenta=(0, 0, 0)),
+        split=(30, 6, 45, 18, 20), vignette=-12,
+    ),
+    "ektar100": dict(
+        brand="Kodak", name="Ektar 100", folder="Kodak", native=100,
+        basic=dict(Exposure2012=0.05, Contrast2012=22, Highlights2012=-20, Shadows2012=10,
+                   Whites2012=10, Blacks2012=-12, Texture=6, Clarity2012=8, Vibrance=18, Saturation=14),
+        curve=[(0, 4), (48, 38), (128, 128), (208, 220), (255, 254)],
+        r=[(0, 2), (128, 132), (255, 255)], g=[(0, 0), (128, 128), (255, 255)], b=[(0, 4), (128, 124), (255, 250)],
+        hsl=dict(Red=(0, 14, -4), Orange=(-2, 8, 2), Yellow=(-4, 6, 0), Green=(4, 8, -6),
+                 Aqua=(0, 8, -4), Blue=(0, 16, -10), Purple=(0, 4, 0), Magenta=(0, 6, 0)),
+        split=(220, 3, 40, 5, 0), vignette=-10,
+    ),
+    "ultramax400": dict(
+        brand="Kodak", name="Ultramax 400", folder="Kodak", native=400,
+        basic=dict(Exposure2012=0.10, Contrast2012=14, Highlights2012=-14, Shadows2012=12,
+                   Whites2012=4, Blacks2012=-6, Texture=2, Clarity2012=3, Vibrance=10, Saturation=6),
+        curve=[(0, 8), (64, 56), (128, 130), (192, 200), (255, 250)],
+        r=[(0, 4), (128, 134), (255, 255)], g=[(0, 4), (128, 130), (255, 252)], b=[(0, 8), (128, 118), (255, 234)],
+        hsl=dict(Red=(0, 6, 0), Orange=(-3, 6, 4), Yellow=(-8, 8, 2), Green=(-10, 0, 0),
+                 Aqua=(-4, -4, 0), Blue=(0, -4, -6), Purple=(0, 0, 0), Magenta=(0, 2, 0)),
+        split=(120, 4, 42, 14, 15), vignette=-12,
+    ),
+    "agfavista200": dict(
+        brand="Agfa", name="Vista 200", folder="Agfa", native=100,
+        basic=dict(Exposure2012=0.08, Contrast2012=16, Highlights2012=-16, Shadows2012=10,
+                   Whites2012=2, Blacks2012=-8, Texture=2, Clarity2012=4, Vibrance=12, Saturation=8),
+        curve=[(0, 6), (64, 54), (128, 128), (192, 202), (255, 252)],
+        r=[(0, 4), (128, 138), (255, 255)], g=[(0, 6), (128, 126), (255, 248)], b=[(0, 6), (128, 122), (255, 240)],
+        hsl=dict(Red=(4, 16, -4), Orange=(0, 8, 2), Yellow=(-6, 4, 0), Green=(-6, -4, -4),
+                 Aqua=(0, -2, 0), Blue=(4, 4, -8), Purple=(6, 6, 0), Magenta=(6, 10, 0)),
+        split=(150, 6, 20, 12, 5), vignette=-14,
+    ),
+    "supera400": dict(
+        brand="Fuji", name="Superia 400", folder="Fuji", native=400,
+        basic=dict(Exposure2012=0.10, Contrast2012=8, Highlights2012=-18, Shadows2012=16,
+                   Whites2012=0, Blacks2012=-2, Texture=0, Clarity2012=0, Vibrance=8, Saturation=2),
+        curve=[(0, 10), (64, 60), (128, 129), (192, 198), (255, 250)],
+        r=[(0, 2), (128, 124), (255, 250)], g=[(0, 8), (128, 132), (255, 255)], b=[(0, 10), (128, 126), (255, 248)],
+        hsl=dict(Red=(0, 2, 0), Orange=(2, 0, 4), Yellow=(-4, -4, 2), Green=(8, 10, 0),
+                 Aqua=(4, 8, 0), Blue=(-4, 4, -4), Purple=(0, -2, 0), Magenta=(0, 0, 0)),
+        split=(170, 8, 50, 6, -5), vignette=-10,
+    ),
+    "trix400": dict(
+        brand="Kodak", name="Tri-X 400 P&B", folder="Kodak", native=400, bw=True,
+        basic=dict(Exposure2012=0.05, Contrast2012=24, Highlights2012=-12, Shadows2012=8,
+                   Whites2012=8, Blacks2012=-10, Texture=6, Clarity2012=10, Vibrance=0, Saturation=0),
+        curve=[(0, 6), (48, 36), (128, 128), (208, 222), (255, 252)],
+        r=None, g=None, b=None,
+        gray=dict(Red=10, Orange=14, Yellow=6, Green=-6, Aqua=-10, Blue=-18, Purple=-8, Magenta=0),
+        split=(0, 0, 40, 4, 0), vignette=-14,
+    ),
+}
+
+HSL_ORDER = ["Red", "Orange", "Yellow", "Green", "Aqua", "Blue", "Purple", "Magenta"]
+
+
+def sgn(v, dec=0):
+    s = f"{v:+.{dec}f}" if dec else f"{int(v):+d}"
+    return s
+
+
+def curve_xml(tag, pts):
+    items = "\n".join(f"     <rdf:li>{x}, {y}</rdf:li>" for x, y in pts)
+    return f"   <crs:{tag}>\n    <rdf:Seq>\n{items}\n    </rdf:Seq>\n   </crs:{tag}>"
+
+
+def build_xmp(look, iso, grain_only=False):
+    key = look["key"] if look else "grain"
+    if grain_only:
+        title = f"Grão Filme ISO {iso}"
+        short = f"Grão ISO {iso}"
+        sort = f"zz-grain-{iso}"
+    else:
+        title = f"{look['brand']} {look['name']} · Grão {iso}"
+        short = f"{look['name']} · {iso}"
+        sort = f"{look['brand']}-{look['name']}-{iso:04d}"
+    pid = str(uuid.uuid5(uuid.NAMESPACE_URL, f"lightcraft-film/{key}/{iso}")).upper()
+    amt, size, freq = GRAIN[iso]
+    attrs = []
+    bw = bool(look and look.get("bw"))
+
+    def a(k, v):
+        attrs.append(f'   crs:{k}="{v}"')
+
+    a("PresetType", "Normal")
+    a("Cluster", "")
+    a("UUID", pid)
+    a("SupportsAmount", "False" if grain_only else "True")
+    a("SupportsColor", "False" if bw else "True")
+    a("SupportsMonochrome", "True" if bw else "False")
+    a("SupportsHighDynamicRange", "True")
+    a("SupportsNormalDynamicRange", "True")
+    a("SupportsSceneReferred", "True")
+    a("SupportsOutputReferred", "True")
+    a("CameraModelRestriction", "")
+    a("Copyright", "")
+    a("ContactInfo", "")
+    a("Version", "14.0")
+    a("ProcessVersion", "11.0")
+    a("HasSettings", "True")
+    body = []
+
+    if not grain_only:
+        if bw:
+            a("ConvertToGrayscale", "True")
+        for k, v in look["basic"].items():
+            a(k, sgn(v, 2) if k == "Exposure2012" else sgn(v))
+        # HSL / mix P&B
+        if bw:
+            for c in HSL_ORDER:
+                a(f"GrayMixer{c}", sgn(look["gray"][c]))
+        else:
+            for c in HSL_ORDER:
+                h, s, l = look["hsl"][c]
+                a(f"HueAdjustment{c}", sgn(h))
+                a(f"SaturationAdjustment{c}", sgn(s))
+                a(f"LuminanceAdjustment{c}", sgn(l))
+        sh, ss, hh, hs, bal = look["split"]
+        a("SplitToningShadowHue", sh)
+        a("SplitToningShadowSaturation", ss)
+        a("SplitToningHighlightHue", hh)
+        a("SplitToningHighlightSaturation", hs)
+        a("SplitToningBalance", sgn(bal))
+        a("PostCropVignetteAmount", sgn(look["vignette"]))
+        a("PostCropVignetteMidpoint", "50")
+        a("PostCropVignetteFeather", "70")
+        a("PostCropVignetteRoundness", "0")
+        a("PostCropVignetteStyle", "1")
+        a("ToneCurveName2012", "Custom")
+        body.append(curve_xml("ToneCurvePV2012", look["curve"]))
+        for ch, tag in (("r", "ToneCurvePV2012Red"), ("g", "ToneCurvePV2012Green"), ("b", "ToneCurvePV2012Blue")):
+            if look.get(ch):
+                body.append(curve_xml(tag, look[ch]))
+
+    a("GrainAmount", amt)
+    a("GrainSize", size)
+    a("GrainFrequency", freq)
+
+    names = (
+        f'   <crs:Name><rdf:Alt><rdf:li xml:lang="x-default">{escape(title)}</rdf:li></rdf:Alt></crs:Name>\n'
+        f'   <crs:ShortName><rdf:Alt><rdf:li xml:lang="x-default">{escape(short)}</rdf:li></rdf:Alt></crs:ShortName>\n'
+        f'   <crs:SortName><rdf:Alt><rdf:li xml:lang="x-default">{escape(sort)}</rdf:li></rdf:Alt></crs:SortName>\n'
+        f'   <crs:Group><rdf:Alt><rdf:li xml:lang="x-default">{GROUP}</rdf:li></rdf:Alt></crs:Group>'
+    )
+    head = ('<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 7.0-c000">\n'
+            ' <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">\n'
+            '  <rdf:Description rdf:about=""\n'
+            '   xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"\n')
+    xml = head + "\n".join(attrs) + ">\n" + names + "\n" + "\n".join(body) + "\n  </rdf:Description>\n </rdf:RDF>\n</x:xmpmeta>\n"
+    return xml, title
+
+
+def main():
+    created = []
+    for key, look in LOOKS.items():
+        look["key"] = key
+        for iso in GRAIN:
+            xml, title = build_xmp(look, iso)
+            d = os.path.join(OUT, "presets", look["folder"])
+            os.makedirs(d, exist_ok=True)
+            fn = f"{look['brand']}_{look['name']}_Grao{iso}.xmp".replace(" ", "_").replace("&", "e")
+            path = os.path.join(d, fn)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(xml)
+            created.append(path)
+    for iso in GRAIN:
+        xml, title = build_xmp(None, iso, grain_only=True)
+        d = os.path.join(OUT, "presets", "So_Grao")
+        os.makedirs(d, exist_ok=True)
+        path = os.path.join(d, f"Grao_Filme_ISO{iso}.xmp")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(xml)
+        created.append(path)
+    zpath = os.path.join(OUT, "Lightcraft_Film_Presets.zip")
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in created:
+            z.write(p, os.path.relpath(p, os.path.join(OUT, "presets")))
+    print(f"{len(created)} presets gerados -> {zpath}")
+
+
+if __name__ == "__main__":
+    main()
