@@ -321,8 +321,36 @@ def main_vintage(photo, outdir):
     sheet(tiles, 3).save(os.path.join(outdir, "contact_sheet_vintage.jpg"), quality=92)
 
 
+def main_cine(photo, outdir):
+    os.makedirs(outdir, exist_ok=True)
+    src = np.asarray(Image.open(photo).convert("RGB"), dtype=np.float32) / 255.0
+    pick = [("CineStill_800T", 400), ("CineStill_50D", 100), ("Ilford_HP5_Plus_400", 400),
+            ("Ilford_HP5_Push_1600", 800), ("Ilford_Delta_100", 100)]
+    tiles = [tile(src, "Original", 440, "sem preset")]
+    for n, iso in pick:
+        f = os.path.join(PRESETS, "Cine_e_PB", f"{n}_Grao{iso}.xmp")
+        p = load_xmp(f)
+        res = apply_preset(src, p)
+        tiles.append(tile(res, p["_name"].replace("Grão", "grão"), 440, os.path.basename(f)))
+        Image.fromarray((res * 255 + 0.5).astype(np.uint8)).save(
+            os.path.join(outdir, "full_" + os.path.basename(f).replace(".xmp", ".jpg")), quality=90)
+    sheet(tiles, 3).save(os.path.join(outdir, "contact_sheet_cine_pb.jpg"), quality=92)
+    H, W = src.shape[:2]
+    y0, x0, sz = int(H * 0.14), int(W * 0.17), 520
+    crop = lambda a: a[y0:y0 + sz, x0:x0 + sz]
+    cells = []
+    for n, isos in (("CineStill_800T", (100, 400, 800)), ("Ilford_HP5_Push_1600", (300, 400, 800))):
+        cells.append(tile(crop(src), "Original", 400, "recorte 100%"))
+        for iso in isos:
+            p = load_xmp(os.path.join(PRESETS, "Cine_e_PB", f"{n}_Grao{iso}.xmp"))
+            cells.append(tile(crop(apply_preset(src, p)), p["_name"], 400, f"recorte 100% · grão {iso}"))
+    sheet(cells, 4).save(os.path.join(outdir, "grain_comparison_cine_pb.jpg"), quality=92)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 3 and sys.argv[3] == "vintage":
+    if len(sys.argv) > 3 and sys.argv[3] == "cine":
+        main_cine(sys.argv[1], sys.argv[2])
+    elif len(sys.argv) > 3 and sys.argv[3] == "vintage":
         main_vintage(sys.argv[1], sys.argv[2])
     else:
         main(sys.argv[1], sys.argv[2])

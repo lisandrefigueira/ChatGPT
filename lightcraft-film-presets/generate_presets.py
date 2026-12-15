@@ -21,6 +21,7 @@ GRAIN = {
     100: (16, 20, 45),   # fino, quase imperceptível
     300: (34, 32, 55),   # intermediário, textura visível
     400: (48, 42, 62),   # clássico de ISO 400, bem presente
+    800: (62, 52, 68),   # filme empurrado / ISO 800 (só nos looks que usam)
 }
 
 # ---- Looks -----------------------------------------------------------------
@@ -188,6 +189,55 @@ LOOKS = {
                  Aqua=(12, 8, 0), Blue=(6, -6, -6), Purple=(0, -6, 0), Magenta=(0, -4, 0)),
         split=(190, 16, 36, 16, 5), vignette=-22,
     ),
+    # ------------------------------------------------------------ CINE E P&B
+    "cs800t": dict(
+        brand="CineStill", name="800T", folder="Cine_e_PB", native=800, grains=(100, 300, 400, 800),
+        basic=dict(Exposure2012=0.10, Contrast2012=6, Highlights2012=-24, Shadows2012=16,
+                   Whites2012=4, Blacks2012=-2, Texture=0, Clarity2012=-6, Vibrance=6, Saturation=-2),
+        curve=[(0, 10), (64, 60), (128, 130), (192, 200), (255, 250)],
+        r=[(0, 0), (64, 54), (128, 128), (192, 200), (255, 250)],
+        g=[(0, 8), (128, 128), (255, 250)], b=[(0, 16), (128, 132), (255, 244)],
+        hsl=dict(Red=(0, 10, 4), Orange=(-4, 4, 4), Yellow=(-6, -8, 2), Green=(10, -14, -4),
+                 Aqua=(0, 12, 0), Blue=(-6, 10, -6), Purple=(0, 0, 0), Magenta=(4, 6, 0)),
+        split=(185, 18, 20, 8, -10), vignette=-10,
+    ),
+    "cs50d": dict(
+        brand="CineStill", name="50D", folder="Cine_e_PB", native=100,
+        basic=dict(Exposure2012=0.05, Contrast2012=4, Highlights2012=-16, Shadows2012=12,
+                   Whites2012=2, Blacks2012=0, Texture=0, Clarity2012=0, Vibrance=4, Saturation=-6),
+        curve=[(0, 6), (64, 60), (128, 129), (192, 197), (255, 250)],
+        r=[(0, 2), (128, 131), (255, 255)], g=[(0, 4), (128, 128), (255, 250)], b=[(0, 8), (128, 122), (255, 240)],
+        hsl=dict(Red=(0, 0, 0), Orange=(-2, 4, 4), Yellow=(-6, -6, 2), Green=(-4, -14, 0),
+                 Aqua=(0, -4, 0), Blue=(0, -4, -4), Purple=(0, -6, 0), Magenta=(0, -4, 0)),
+        split=(210, 4, 40, 8, 5), vignette=-6,
+    ),
+    "hp5": dict(
+        brand="Ilford", name="HP5 Plus 400", folder="Cine_e_PB", native=400, bw=True,
+        basic=dict(Exposure2012=0.05, Contrast2012=14, Highlights2012=-16, Shadows2012=12,
+                   Whites2012=0, Blacks2012=-4, Texture=4, Clarity2012=6, Vibrance=0, Saturation=0),
+        curve=[(0, 8), (64, 56), (128, 128), (192, 201), (255, 250)],
+        r=None, g=None, b=None,
+        gray=dict(Red=6, Orange=8, Yellow=4, Green=-2, Aqua=-4, Blue=-8, Purple=-4, Magenta=0),
+        split=(0, 0, 40, 3, 0), vignette=-10,
+    ),
+    "hp5push": dict(
+        brand="Ilford", name="HP5 Push 1600", folder="Cine_e_PB", native=800, bw=True, grains=(300, 400, 800),
+        basic=dict(Exposure2012=0.10, Contrast2012=24, Highlights2012=-16, Shadows2012=4,
+                   Whites2012=4, Blacks2012=-12, Texture=4, Clarity2012=6, Vibrance=0, Saturation=0),
+        curve=[(0, 4), (48, 30), (128, 128), (208, 224), (255, 252)],
+        r=None, g=None, b=None,
+        gray=dict(Red=10, Orange=12, Yellow=6, Green=-4, Aqua=-8, Blue=-14, Purple=-6, Magenta=0),
+        split=(0, 0, 40, 3, 0), vignette=-22,
+    ),
+    "delta100": dict(
+        brand="Ilford", name="Delta 100", folder="Cine_e_PB", native=100, bw=True,
+        basic=dict(Exposure2012=0.0, Contrast2012=12, Highlights2012=-14, Shadows2012=10,
+                   Whites2012=2, Blacks2012=-6, Texture=8, Clarity2012=8, Vibrance=0, Saturation=0),
+        curve=[(0, 4), (64, 54), (128, 128), (192, 202), (255, 252)],
+        r=None, g=None, b=None,
+        gray=dict(Red=4, Orange=6, Yellow=2, Green=0, Aqua=-2, Blue=-6, Purple=-2, Magenta=0),
+        split=(0, 0, 40, 2, 0), vignette=-6,
+    ),
 }
 
 HSL_ORDER = ["Red", "Orange", "Yellow", "Green", "Aqua", "Blue", "Purple", "Magenta"]
@@ -293,7 +343,7 @@ def main():
     created = []
     for key, look in LOOKS.items():
         look["key"] = key
-        for iso in GRAIN:
+        for iso in look.get("grains", (100, 300, 400)):
             xml, title = build_xmp(look, iso)
             d = os.path.join(OUT, "presets", look["folder"])
             os.makedirs(d, exist_ok=True)
@@ -303,7 +353,7 @@ def main():
             with open(path, "w", encoding="utf-8") as f:
                 f.write(xml)
             created.append(path)
-    for iso in GRAIN:
+    for iso in (100, 300, 400):
         xml, title = build_xmp(None, iso, grain_only=True)
         d = os.path.join(OUT, "presets", "So_Grao")
         os.makedirs(d, exist_ok=True)
@@ -311,8 +361,10 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(xml)
         created.append(path)
-    for zname, keep in (("Lightcraft_Film_Presets.zip", lambda d: d != "Vintage"),
-                        ("Lightcraft_Vintage_Presets.zip", lambda d: d == "Vintage")):
+    extra = ("Vintage", "Cine_e_PB")
+    for zname, keep in (("Lightcraft_Film_Presets.zip", lambda d: d not in extra),
+                        ("Lightcraft_Vintage_Presets.zip", lambda d: d == "Vintage"),
+                        ("Lightcraft_Cine_PB_Presets.zip", lambda d: d == "Cine_e_PB")):
         zpath = os.path.join(OUT, zname)
         with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
             for p in created:

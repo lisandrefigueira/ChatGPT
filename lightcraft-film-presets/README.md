@@ -43,3 +43,19 @@ São emulações aproximadas, feitas à mão. Não são perfis calibrados com os
 | Super 8 | teal e laranja suaves, baixa nitidez |
 
 Para ver os looks numa foto sua: `python3 preview/render_preview.py FOTO.jpg preview/out vintage`.
+
+## Conjunto Cine e P&B (`presets/Cine_e_PB/`, zip `Lightcraft_Cine_PB_Presets.zip`)
+
+16 presets. Grão 100, 300 e 400 em cada look; o 800T e o HP5 Push também têm grão 800 (Amount 62, Size 52, Roughness 68).
+
+| Look | Característica |
+|---|---|
+| CineStill 800T | sombras ciano-azuladas, luzes levemente avermelhadas, suave, grão 100/300/400/800 |
+| CineStill 50D | limpo, cores naturais e contidas, pouco grão |
+| Ilford HP5 Plus 400 | P&B clássico, contraste médio, grão visível |
+| Ilford HP5 Push 1600 | P&B empurrado: contraste alto, pretos fechados, grão forte (300/400/800) |
+| Ilford Delta 100 | P&B fino e nítido, grão discreto |
+
+O halation (brilho avermelhado em volta das luzes) do 800T real não existe em presets XMP. Aqui só dá para sugerir o efeito pelas luzes avermelhadas e pela clareza negativa.
+
+Para ver na sua foto: `python3 preview/render_preview.py FOTO.jpg preview/out cine`.
