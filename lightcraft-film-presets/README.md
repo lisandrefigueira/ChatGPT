@@ -59,3 +59,12 @@ Para ver os looks numa foto sua: `python3 preview/render_preview.py FOTO.jpg pre
 O halation (brilho avermelhado em volta das luzes) do 800T real não existe em presets XMP. Aqui só dá para sugerir o efeito pelas luzes avermelhadas e pela clareza negativa.
 
 Para ver na sua foto: `python3 preview/render_preview.py FOTO.jpg preview/out cine`.
+
+## Ferramenta: melhorar presets DNG de outros pacotes (`tools/tame_presets.py`)
+
+Lê presets do Lightroom Mobile exportados como `.dng` e gera `.xmp` mais seguros: reduz exposição fixa, contém sliders nos extremos (-100/+100), limita HSL, funde curva mestra e curvas RGB duplicadas, limita pretos levantados e remove nitidez, redução de ruído, lente e correções locais.
+
+```
+python3 -I tools/tame_presets.py PASTA_DNG1 PASTA_DNG2 -- PASTA_SAIDA
+python3 -I preview/compare_preview.py FOTO.jpg antes_depois.jpg ORIGINAL.dng:MELHORADO.xmp
+```

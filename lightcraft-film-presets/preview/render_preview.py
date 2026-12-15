@@ -125,6 +125,15 @@ def apply_preset(img, p, seed=7, grain=True):
     h, w = a.shape[:2]
     scale = max(h, w) / 2000.0
 
+    # balanço de branco incremental (presets vindos de DNG)
+    t, ti = num(p, "IncrementalTemperature"), num(p, "IncrementalTint")
+    if t or ti:
+        a = a.copy()
+        a[..., 0] *= 1 + t * 0.0025
+        a[..., 2] *= 1 - t * 0.0025
+        a[..., 1] *= 1 - ti * 0.0018
+        a = np.clip(a, 0, 1)
+
     # exposição (linear)
     ev = num(p, "Exposure2012")
     if ev:
