@@ -68,3 +68,9 @@ Lê presets do Lightroom Mobile exportados como `.dng` e gera `.xmp` mais seguro
 python3 -I tools/tame_presets.py PASTA_DNG1 PASTA_DNG2 -- PASTA_SAIDA
 python3 -I preview/compare_preview.py FOTO.jpg antes_depois.jpg ORIGINAL.dng:MELHORADO.xmp
 ```
+
+Para ficar só com as variações mais diferentes entre si de uma pasta de XMP:
+
+```
+python3 -I tools/pick_distinct.py FOTO.jpg PASTA_XMP 4
+```
