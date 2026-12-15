@@ -319,6 +319,47 @@ LOOKS = {
         hsl=dict(Red=(0, 0, 0), Orange=(0, -10, 8), Yellow=(-4, -22, 6), Green=(4, -26, 4), Aqua=(4, -6, 6), Blue=(0, -4, 6), Purple=(0, 0, 0), Magenta=(0, 0, 0)),
         split=(215, 8, 200, 4, 0), vignette=0,
     ),
+    # ------------------------------------------------------------ MAIS AMADOS
+    "pro400h": dict(
+        brand="Fuji", name="Pro 400H", folder="Mais_Amados", native=100,
+        basic=dict(Exposure2012=0.15, Contrast2012=-8, Highlights2012=-22, Shadows2012=18, Whites2012=4, Blacks2012=10, Texture=-2, Clarity2012=-4, Vibrance=6, Saturation=-8),
+        curve=[(0, 14), (64, 66), (128, 134), (192, 198), (255, 252)],
+        r=[(0, 4), (128, 126), (255, 252)], g=[(0, 10), (128, 133), (255, 255)], b=[(0, 14), (128, 130), (255, 248)],
+        hsl=dict(Red=(0, -6, 4), Orange=(0, 2, 8), Yellow=(8, -14, 4), Green=(10, -12, 4), Aqua=(6, 8, 2), Blue=(2, -6, 2), Purple=(0, -8, 0), Magenta=(0, -6, 0)),
+        split=(170, 10, 55, 6, -5), vignette=-4,
+    ),
+    "velvia50": dict(
+        brand="Fuji", name="Velvia 50", folder="Mais_Amados", native=100,
+        basic=dict(Exposure2012=-0.05, Contrast2012=24, Highlights2012=-18, Shadows2012=4, Whites2012=6, Blacks2012=-10, Texture=4, Clarity2012=6, Vibrance=18, Saturation=14),
+        curve=[(0, 2), (48, 34), (128, 128), (208, 224), (255, 254)],
+        r=[(0, 0), (128, 132), (255, 255)], g=[(0, 0), (128, 128), (255, 254)], b=[(0, 4), (128, 126), (255, 250)],
+        hsl=dict(Red=(0, 16, -4), Orange=(-2, 10, 0), Yellow=(-4, 8, 0), Green=(6, 16, -6), Aqua=(2, 12, -4), Blue=(0, 18, -8), Purple=(0, 10, 0), Magenta=(0, 12, 0)),
+        split=(215, 4, 40, 6, 5), vignette=-12,
+    ),
+    "ektachrome": dict(
+        brand="Kodak", name="Ektachrome E100", folder="Mais_Amados", native=100,
+        basic=dict(Exposure2012=0.05, Contrast2012=14, Highlights2012=-16, Shadows2012=8, Whites2012=4, Blacks2012=-6, Texture=0, Clarity2012=4, Vibrance=10, Saturation=4),
+        curve=[(0, 4), (60, 52), (128, 129), (196, 206), (255, 254)],
+        r=[(0, 2), (128, 126), (255, 252)], g=[(0, 2), (128, 128), (255, 254)], b=[(0, 8), (128, 133), (255, 255)],
+        hsl=dict(Red=(0, 6, -2), Orange=(-2, 2, 2), Yellow=(-6, 0, 2), Green=(2, 4, -2), Aqua=(0, 6, 0), Blue=(-2, 12, -6), Purple=(0, 4, 0), Magenta=(0, 4, 0)),
+        split=(215, 6, 50, 4, 0), vignette=-6,
+    ),
+    "tealorange": dict(
+        brand="", name="Teal e Laranja", folder="Mais_Amados", native=100,
+        basic=dict(Exposure2012=0.0, Contrast2012=10, Highlights2012=-20, Shadows2012=6, Whites2012=4, Blacks2012=-6, Texture=2, Clarity2012=4, Vibrance=10, Saturation=0),
+        curve=[(0, 6), (64, 56), (128, 128), (192, 200), (255, 252)],
+        r=[(0, 0), (64, 50), (128, 130), (192, 206), (255, 255)], g=[(0, 6), (128, 128), (255, 248)], b=[(0, 14), (64, 70), (128, 126), (255, 232)],
+        hsl=dict(Red=(0, 4, 0), Orange=(-2, 10, 4), Yellow=(-10, -6, 0), Green=(-10, -10, -6), Aqua=(-6, 16, -4), Blue=(-4, 12, -10), Purple=(0, 0, 0), Magenta=(0, 0, 0)),
+        split=(190, 24, 35, 22, 0), vignette=-10,
+    ),
+    "fadematte": dict(
+        brand="", name="Fade Matte", folder="Mais_Amados", native=100,
+        basic=dict(Exposure2012=0.05, Contrast2012=-10, Highlights2012=-14, Shadows2012=12, Whites2012=-6, Blacks2012=14, Texture=-2, Clarity2012=-4, Vibrance=0, Saturation=-10),
+        curve=[(0, 28), (64, 72), (128, 128), (192, 188), (255, 238)],
+        r=[(0, 0), (128, 129), (255, 255)], g=[(0, 0), (128, 128), (255, 254)], b=[(0, 6), (128, 125), (255, 248)],
+        hsl=dict(Red=(0, -6, 0), Orange=(-2, -4, 4), Yellow=(-6, -10, 2), Green=(6, -16, 0), Aqua=(4, -10, 0), Blue=(0, -12, -2), Purple=(0, -8, 0), Magenta=(0, -6, 0)),
+        split=(210, 8, 40, 8, 0), vignette=-8,
+    ),
 }
 
 HSL_ORDER = ["Red", "Orange", "Yellow", "Green", "Aqua", "Blue", "Purple", "Magenta"]
@@ -445,11 +486,12 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(xml)
         created.append(path)
-    extra = ("Vintage", "Cine_e_PB", "Claro_e_Aereo")
+    extra = ("Vintage", "Cine_e_PB", "Claro_e_Aereo", "Mais_Amados")
     for zname, keep in (("Lightcraft_Film_Presets.zip", lambda d: d not in extra),
                         ("Lightcraft_Vintage_Presets.zip", lambda d: d == "Vintage"),
                         ("Lightcraft_Cine_PB_Presets.zip", lambda d: d == "Cine_e_PB"),
-                        ("Lightcraft_Claro_Aereo_Presets.zip", lambda d: d == "Claro_e_Aereo")):
+                        ("Lightcraft_Claro_Aereo_Presets.zip", lambda d: d == "Claro_e_Aereo"),
+                        ("Lightcraft_Mais_Amados_Presets.zip", lambda d: d == "Mais_Amados")):
         zpath = os.path.join(OUT, zname)
         with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
             for p in created:

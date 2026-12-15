@@ -95,3 +95,17 @@ python3 -I tools/pick_distinct.py FOTO.jpg PASTA_XMP 4
 São presets que clareiam a foto (exposição e tons médios levantados), então em fotos já muito claras use o slider Amount abaixo de 100.
 
 Para ver na sua foto: `python3 preview/render_preview.py FOTO.jpg preview/out claro`.
+
+## Conjunto Mais Amados (`presets/Mais_Amados/`, zip `Lightcraft_Mais_Amados_Presets.zip`)
+
+15 presets: 5 looks × grão 100, 300 e 400.
+
+| Look | Característica |
+|---|---|
+| Fuji Pro 400H | pastel frio, verdes e azuis suaves, pele clara |
+| Fuji Velvia 50 | saturado e profundo, contraste alto, ideal para paisagem |
+| Kodak Ektachrome E100 | slide limpo, brancos neutros e azuis frios |
+| Teal e Laranja | cinematográfico: sombras azul-esverdeadas, luzes e pele quentes |
+| Fade Matte | pretos levantados, contraste baixo, cores contidas |
+
+Para ver na sua foto: `python3 preview/render_preview.py FOTO.jpg preview/out amados`.

@@ -372,8 +372,26 @@ def main_claro(photo, outdir):
     sheet(tiles, 4).save(os.path.join(outdir, "contact_sheet_claro.jpg"), quality=92)
 
 
+def main_amados(photo, outdir):
+    os.makedirs(outdir, exist_ok=True)
+    src = np.asarray(Image.open(photo).convert("RGB"), dtype=np.float32) / 255.0
+    pick = [("Fuji_Pro_400H", 400), ("Fuji_Velvia_50", 100), ("Kodak_Ektachrome_E100", 100),
+            ("Teal_e_Laranja", 300), ("Fade_Matte", 300)]
+    tiles = [tile(src, "Original", 440, "sem preset")]
+    for n, iso in pick:
+        f = os.path.join(PRESETS, "Mais_Amados", f"{n}_Grao{iso}.xmp")
+        p = load_xmp(f)
+        res = apply_preset(src, p)
+        tiles.append(tile(res, p["_name"].replace("Grão", "grão"), 440, os.path.basename(f)))
+        Image.fromarray((res * 255 + 0.5).astype(np.uint8)).save(
+            os.path.join(outdir, "full_" + os.path.basename(f).replace(".xmp", ".jpg")), quality=90)
+    sheet(tiles, 3).save(os.path.join(outdir, "contact_sheet_mais_amados.jpg"), quality=92)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 3 and sys.argv[3] == "claro":
+    if len(sys.argv) > 3 and sys.argv[3] == "amados":
+        main_amados(sys.argv[1], sys.argv[2])
+    elif len(sys.argv) > 3 and sys.argv[3] == "claro":
         main_claro(sys.argv[1], sys.argv[2])
     elif len(sys.argv) > 3 and sys.argv[3] == "cine":
         main_cine(sys.argv[1], sys.argv[2])
