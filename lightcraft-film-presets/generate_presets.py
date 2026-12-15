@@ -9,6 +9,7 @@ Para ajustar um look, edite o dicionário LOOKS e rode de novo.
 """
 import os
 import uuid
+import unicodedata
 import zipfile
 from xml.sax.saxutils import escape
 
@@ -105,6 +106,87 @@ LOOKS = {
         r=None, g=None, b=None,
         gray=dict(Red=10, Orange=14, Yellow=6, Green=-6, Aqua=-10, Blue=-18, Purple=-8, Magenta=0),
         split=(0, 0, 40, 4, 0), vignette=-14,
+    ),
+    # ------------------------------------------------------------ VINTAGE
+    "kodachrome64": dict(
+        brand="Vintage", name="Kodachrome 64", folder="Vintage", native=100,
+        basic=dict(Exposure2012=0.05, Contrast2012=20, Highlights2012=-14, Shadows2012=6,
+                   Whites2012=6, Blacks2012=-8, Texture=4, Clarity2012=4, Vibrance=10, Saturation=8),
+        curve=[(0, 6), (48, 38), (128, 130), (208, 222), (255, 252)],
+        r=[(0, 3), (128, 136), (255, 255)], g=[(0, 0), (128, 127), (255, 250)], b=[(0, 5), (128, 120), (255, 240)],
+        hsl=dict(Red=(0, 18, -6), Orange=(-2, 8, 2), Yellow=(-6, 6, 2), Green=(6, -4, -8),
+                 Aqua=(0, -6, 0), Blue=(-4, 14, -12), Purple=(0, 6, 0), Magenta=(0, 8, 0)),
+        split=(210, 4, 42, 10, 10), vignette=-12,
+    ),
+    "polaroid": dict(
+        brand="Vintage", name="Polaroid SX-70", folder="Vintage", native=100,
+        basic=dict(Exposure2012=0.20, Contrast2012=-16, Highlights2012=-10, Shadows2012=24,
+                   Whites2012=-12, Blacks2012=24, Texture=-8, Clarity2012=-10, Vibrance=-4, Saturation=-14),
+        curve=[(0, 34), (64, 78), (128, 136), (192, 198), (255, 238)],
+        r=[(0, 22), (128, 134), (255, 250)], g=[(0, 30), (128, 130), (255, 244)], b=[(0, 40), (128, 120), (255, 222)],
+        hsl=dict(Red=(0, -6, 4), Orange=(-4, 0, 8), Yellow=(-10, -6, 6), Green=(10, -14, 0),
+                 Aqua=(8, 6, 0), Blue=(8, -10, -4), Purple=(0, -10, 0), Magenta=(0, -8, 0)),
+        split=(175, 14, 48, 18, 15), vignette=-24,
+    ),
+    "anos70": dict(
+        brand="Vintage", name="Anos 70", folder="Vintage", native=400,
+        basic=dict(Exposure2012=0.10, Contrast2012=-6, Highlights2012=-20, Shadows2012=18,
+                   Whites2012=-10, Blacks2012=18, Texture=0, Clarity2012=-4, Vibrance=4, Saturation=-4),
+        curve=[(0, 26), (64, 70), (128, 134), (192, 196), (255, 244)],
+        r=[(0, 14), (128, 142), (255, 255)], g=[(0, 8), (128, 126), (255, 240)], b=[(0, 14), (128, 108), (255, 206)],
+        hsl=dict(Red=(4, 6, 0), Orange=(-6, 10, 6), Yellow=(-14, 6, 4), Green=(-18, -14, 0),
+                 Aqua=(-8, -10, 0), Blue=(0, -14, -6), Purple=(8, -4, 0), Magenta=(6, 4, 0)),
+        split=(20, 10, 38, 24, 25), vignette=-16,
+    ),
+    "crossprocess": dict(
+        brand="Vintage", name="Cross Process", folder="Vintage", native=100,
+        basic=dict(Exposure2012=-0.05, Contrast2012=16, Highlights2012=-22, Shadows2012=8,
+                   Whites2012=-6, Blacks2012=-4, Texture=2, Clarity2012=4, Vibrance=12, Saturation=6),
+        curve=[(0, 2), (64, 54), (128, 128), (192, 204), (255, 250)],
+        r=[(0, 0), (64, 42), (128, 136), (192, 218), (255, 250)],
+        g=[(0, 6), (64, 72), (128, 138), (255, 252)], b=[(0, 54), (128, 118), (255, 214)],
+        hsl=dict(Red=(-4, 10, 0), Orange=(-6, 6, 0), Yellow=(-16, 12, 2), Green=(-12, 14, 0),
+                 Aqua=(-6, 10, 0), Blue=(8, 6, -4), Purple=(4, 6, 0), Magenta=(6, 8, 0)),
+        split=(190, 16, 70, 16, 10), vignette=-14,
+    ),
+    "instamatic": dict(
+        brand="Vintage", name="Instamatic 126", folder="Vintage", native=100,
+        basic=dict(Exposure2012=0.12, Contrast2012=8, Highlights2012=-16, Shadows2012=14,
+                   Whites2012=0, Blacks2012=10, Texture=-2, Clarity2012=-4, Vibrance=6, Saturation=0),
+        curve=[(0, 18), (64, 64), (128, 132), (192, 198), (255, 246)],
+        r=[(0, 8), (128, 138), (255, 255)], g=[(0, 10), (128, 132), (255, 248)], b=[(0, 14), (128, 110), (255, 218)],
+        hsl=dict(Red=(2, 2, 0), Orange=(-4, 6, 6), Yellow=(-10, 8, 2), Green=(-10, -4, 0),
+                 Aqua=(-4, -6, 0), Blue=(0, -8, -4), Purple=(0, -2, 0), Magenta=(0, 0, 0)),
+        split=(80, 8, 42, 18, 20), vignette=-32,
+    ),
+    "lomo": dict(
+        brand="Vintage", name="Lomo", folder="Vintage", native=400,
+        basic=dict(Exposure2012=0.0, Contrast2012=28, Highlights2012=-10, Shadows2012=4,
+                   Whites2012=10, Blacks2012=-14, Texture=2, Clarity2012=8, Vibrance=16, Saturation=18),
+        curve=[(0, 2), (48, 30), (128, 128), (208, 226), (255, 255)],
+        r=[(0, 0), (128, 130), (255, 255)], g=[(0, 0), (128, 128), (255, 252)], b=[(0, 10), (128, 126), (255, 236)],
+        hsl=dict(Red=(0, 12, -4), Orange=(0, 8, 0), Yellow=(-4, 10, 0), Green=(4, 12, -4),
+                 Aqua=(0, 10, 0), Blue=(0, 16, -8), Purple=(0, 10, 0), Magenta=(-4, 14, 0)),
+        split=(260, 14, 330, 10, -10), vignette=-48,
+    ),
+    "sepia": dict(
+        brand="Vintage", name="Sépia Antigo", folder="Vintage", native=100, bw=True,
+        basic=dict(Exposure2012=0.10, Contrast2012=6, Highlights2012=-20, Shadows2012=14,
+                   Whites2012=-6, Blacks2012=16, Texture=-4, Clarity2012=-2, Vibrance=0, Saturation=0),
+        curve=[(0, 22), (64, 66), (128, 130), (192, 192), (255, 238)],
+        r=None, g=None, b=None,
+        gray=dict(Red=8, Orange=10, Yellow=6, Green=-2, Aqua=-4, Blue=-10, Purple=-4, Magenta=0),
+        split=(32, 34, 42, 22, 0), vignette=-26,
+    ),
+    "super8": dict(
+        brand="Vintage", name="Super 8", folder="Vintage", native=400,
+        basic=dict(Exposure2012=0.05, Contrast2012=6, Highlights2012=-24, Shadows2012=20,
+                   Whites2012=-10, Blacks2012=12, Texture=-8, Clarity2012=-10, Vibrance=-2, Saturation=-8),
+        curve=[(0, 20), (64, 66), (128, 130), (192, 196), (255, 244)],
+        r=[(0, 8), (128, 136), (255, 250)], g=[(0, 14), (128, 130), (255, 246)], b=[(0, 22), (128, 122), (255, 226)],
+        hsl=dict(Red=(0, 0, 0), Orange=(-2, 6, 6), Yellow=(-10, -4, 2), Green=(10, -10, 0),
+                 Aqua=(12, 8, 0), Blue=(6, -6, -6), Purple=(0, -6, 0), Magenta=(0, -4, 0)),
+        split=(190, 16, 36, 16, 5), vignette=-22,
     ),
 }
 
@@ -216,6 +298,7 @@ def main():
             d = os.path.join(OUT, "presets", look["folder"])
             os.makedirs(d, exist_ok=True)
             fn = f"{look['brand']}_{look['name']}_Grao{iso}.xmp".replace(" ", "_").replace("&", "e")
+            fn = unicodedata.normalize("NFKD", fn).encode("ascii", "ignore").decode()
             path = os.path.join(d, fn)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(xml)
@@ -228,11 +311,15 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(xml)
         created.append(path)
-    zpath = os.path.join(OUT, "Lightcraft_Film_Presets.zip")
-    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in created:
-            z.write(p, os.path.relpath(p, os.path.join(OUT, "presets")))
-    print(f"{len(created)} presets gerados -> {zpath}")
+    for zname, keep in (("Lightcraft_Film_Presets.zip", lambda d: d != "Vintage"),
+                        ("Lightcraft_Vintage_Presets.zip", lambda d: d == "Vintage")):
+        zpath = os.path.join(OUT, zname)
+        with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+            for p in created:
+                rel = os.path.relpath(p, os.path.join(OUT, "presets"))
+                if keep(rel.split(os.sep)[0]):
+                    z.write(p, rel)
+    print(f"{len(created)} presets gerados")
 
 
 if __name__ == "__main__":

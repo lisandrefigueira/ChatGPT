@@ -304,5 +304,25 @@ def main(photo, outdir):
     print("pronto ->", outdir)
 
 
+def main_vintage(photo, outdir):
+    os.makedirs(outdir, exist_ok=True)
+    src = np.asarray(Image.open(photo).convert("RGB"), dtype=np.float32) / 255.0
+    names = ["Kodachrome_64", "Polaroid_SX-70", "Anos_70", "Cross_Process",
+             "Instamatic_126", "Lomo", "Sepia_Antigo", "Super_8"]
+    tiles = [tile(src, "Original", 440, "sem preset")]
+    for n in names:
+        f = os.path.join(PRESETS, "Vintage", f"Vintage_{n}_Grao300.xmp")
+        p = load_xmp(f)
+        res = apply_preset(src, p)
+        tiles.append(tile(res, p["_name"].replace("Grão", "grão"), 440, os.path.basename(f)))
+        Image.fromarray((res * 255 + 0.5).astype(np.uint8)).save(
+            os.path.join(outdir, "full_" + os.path.basename(f).replace(".xmp", ".jpg")), quality=90)
+        print("ok", p["_name"])
+    sheet(tiles, 3).save(os.path.join(outdir, "contact_sheet_vintage.jpg"), quality=92)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    if len(sys.argv) > 3 and sys.argv[3] == "vintage":
+        main_vintage(sys.argv[1], sys.argv[2])
+    else:
+        main(sys.argv[1], sys.argv[2])

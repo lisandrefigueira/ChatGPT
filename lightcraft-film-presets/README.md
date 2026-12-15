@@ -26,3 +26,20 @@ A pasta `So_Grao/` tem presets só com grão, para aplicar sobre qualquer ediç�
 Para mudar um look ou o grão, edite `LOOKS` ou `GRAIN` em `generate_presets.py` e rode `python3 generate_presets.py`.
 
 São emulações aproximadas, feitas à mão. Não são perfis calibrados com os filmes reais.
+
+## Conjunto Vintage (`presets/Vintage/`, zip `Lightcraft_Vintage_Presets.zip`)
+
+24 presets: 8 looks × grão 100, 300 e 400.
+
+| Look | Característica |
+|---|---|
+| Kodachrome 64 | vermelhos ricos, azuis profundos, contraste alto |
+| Polaroid SX-70 | desbotado, pretos levantados, sombras esverdeadas, luzes cremosas |
+| Anos 70 | laranja e magenta quentes, desbotado |
+| Cross Process | cores trocadas: verde-amarelado nas luzes, azul nas sombras |
+| Instamatic 126 | quente, amarelado, vinheta forte |
+| Lomo | saturado, contraste duro, vinheta muito forte |
+| Sépia Antigo | preto e branco virado para o marrom, desbotado |
+| Super 8 | teal e laranja suaves, baixa nitidez |
+
+Para ver os looks numa foto sua: `python3 preview/render_preview.py FOTO.jpg preview/out vintage`.
