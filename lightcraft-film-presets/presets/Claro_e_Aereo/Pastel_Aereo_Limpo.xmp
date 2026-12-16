@@ -1,0 +1,105 @@
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 7.0-c000">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about=""
+   xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
+   crs:PresetType="Normal"
+   crs:Cluster=""
+   crs:UUID="CAC5257F-34C0-5626-BB34-1DFCD3149D4A"
+   crs:SupportsAmount="True"
+   crs:SupportsColor="True"
+   crs:SupportsMonochrome="False"
+   crs:SupportsHighDynamicRange="True"
+   crs:SupportsNormalDynamicRange="True"
+   crs:SupportsSceneReferred="True"
+   crs:SupportsOutputReferred="True"
+   crs:CameraModelRestriction=""
+   crs:Copyright=""
+   crs:ContactInfo=""
+   crs:Version="14.0"
+   crs:ProcessVersion="11.0"
+   crs:HasSettings="True"
+   crs:Exposure2012="+0.45"
+   crs:Contrast2012="-10"
+   crs:Highlights2012="-25"
+   crs:Shadows2012="+33"
+   crs:Whites2012="+16"
+   crs:Blacks2012="+18"
+   crs:Texture="-4"
+   crs:Clarity2012="-6"
+   crs:Vibrance="+6"
+   crs:Saturation="-8"
+   crs:HueAdjustmentRed="+0"
+   crs:SaturationAdjustmentRed="-8"
+   crs:LuminanceAdjustmentRed="+8"
+   crs:HueAdjustmentOrange="-2"
+   crs:SaturationAdjustmentOrange="-4"
+   crs:LuminanceAdjustmentOrange="+12"
+   crs:HueAdjustmentYellow="-6"
+   crs:SaturationAdjustmentYellow="-14"
+   crs:LuminanceAdjustmentYellow="+10"
+   crs:HueAdjustmentGreen="+8"
+   crs:SaturationAdjustmentGreen="-22"
+   crs:LuminanceAdjustmentGreen="+8"
+   crs:HueAdjustmentAqua="+6"
+   crs:SaturationAdjustmentAqua="-10"
+   crs:LuminanceAdjustmentAqua="+10"
+   crs:HueAdjustmentBlue="+4"
+   crs:SaturationAdjustmentBlue="-14"
+   crs:LuminanceAdjustmentBlue="+8"
+   crs:HueAdjustmentPurple="+0"
+   crs:SaturationAdjustmentPurple="-6"
+   crs:LuminanceAdjustmentPurple="+6"
+   crs:HueAdjustmentMagenta="+0"
+   crs:SaturationAdjustmentMagenta="-4"
+   crs:LuminanceAdjustmentMagenta="+8"
+   crs:SplitToningShadowHue="250"
+   crs:SplitToningShadowSaturation="8"
+   crs:SplitToningHighlightHue="25"
+   crs:SplitToningHighlightSaturation="10"
+   crs:SplitToningBalance="+10"
+   crs:PostCropVignetteAmount="+0"
+   crs:PostCropVignetteMidpoint="50"
+   crs:PostCropVignetteFeather="70"
+   crs:PostCropVignetteRoundness="0"
+   crs:PostCropVignetteStyle="1"
+   crs:ToneCurveName2012="Custom"
+   crs:GrainAmount="0"
+   crs:GrainSize="25"
+   crs:GrainFrequency="50">
+   <crs:Name><rdf:Alt><rdf:li xml:lang="x-default">Pastel Aéreo · Limpo</rdf:li></rdf:Alt></crs:Name>
+   <crs:ShortName><rdf:Alt><rdf:li xml:lang="x-default">Pastel Aéreo · Limpo</rdf:li></rdf:Alt></crs:ShortName>
+   <crs:SortName><rdf:Alt><rdf:li xml:lang="x-default">zz-Pastel Aéreo-0000</rdf:li></rdf:Alt></crs:SortName>
+   <crs:Group><rdf:Alt><rdf:li xml:lang="x-default">Film Analogico</rdf:li></rdf:Alt></crs:Group>
+   <crs:ToneCurvePV2012>
+    <rdf:Seq>
+     <rdf:li>0, 18</rdf:li>
+     <rdf:li>64, 78</rdf:li>
+     <rdf:li>128, 144</rdf:li>
+     <rdf:li>192, 202</rdf:li>
+     <rdf:li>255, 255</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012>
+   <crs:ToneCurvePV2012Red>
+    <rdf:Seq>
+     <rdf:li>0, 8</rdf:li>
+     <rdf:li>128, 139</rdf:li>
+     <rdf:li>255, 255</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Red>
+   <crs:ToneCurvePV2012Green>
+    <rdf:Seq>
+     <rdf:li>0, 6</rdf:li>
+     <rdf:li>128, 136</rdf:li>
+     <rdf:li>255, 252</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Green>
+   <crs:ToneCurvePV2012Blue>
+    <rdf:Seq>
+     <rdf:li>0, 16</rdf:li>
+     <rdf:li>128, 136</rdf:li>
+     <rdf:li>255, 248</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012Blue>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>

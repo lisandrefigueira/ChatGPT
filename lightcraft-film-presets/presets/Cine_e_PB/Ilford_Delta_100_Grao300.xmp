@@ -1,0 +1,69 @@
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 7.0-c000">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about=""
+   xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/"
+   crs:PresetType="Normal"
+   crs:Cluster=""
+   crs:UUID="495B5F59-13A5-5EF5-8B1E-C7CB84D9422D"
+   crs:SupportsAmount="True"
+   crs:SupportsColor="False"
+   crs:SupportsMonochrome="True"
+   crs:SupportsHighDynamicRange="True"
+   crs:SupportsNormalDynamicRange="True"
+   crs:SupportsSceneReferred="True"
+   crs:SupportsOutputReferred="True"
+   crs:CameraModelRestriction=""
+   crs:Copyright=""
+   crs:ContactInfo=""
+   crs:Version="14.0"
+   crs:ProcessVersion="11.0"
+   crs:HasSettings="True"
+   crs:ConvertToGrayscale="True"
+   crs:Exposure2012="+0.00"
+   crs:Contrast2012="+12"
+   crs:Highlights2012="-14"
+   crs:Shadows2012="+10"
+   crs:Whites2012="+2"
+   crs:Blacks2012="-6"
+   crs:Texture="+8"
+   crs:Clarity2012="+8"
+   crs:Vibrance="+0"
+   crs:Saturation="+0"
+   crs:GrayMixerRed="+4"
+   crs:GrayMixerOrange="+6"
+   crs:GrayMixerYellow="+2"
+   crs:GrayMixerGreen="+0"
+   crs:GrayMixerAqua="-2"
+   crs:GrayMixerBlue="-6"
+   crs:GrayMixerPurple="-2"
+   crs:GrayMixerMagenta="+0"
+   crs:SplitToningShadowHue="0"
+   crs:SplitToningShadowSaturation="0"
+   crs:SplitToningHighlightHue="40"
+   crs:SplitToningHighlightSaturation="2"
+   crs:SplitToningBalance="+0"
+   crs:PostCropVignetteAmount="-6"
+   crs:PostCropVignetteMidpoint="50"
+   crs:PostCropVignetteFeather="70"
+   crs:PostCropVignetteRoundness="0"
+   crs:PostCropVignetteStyle="1"
+   crs:ToneCurveName2012="Custom"
+   crs:GrainAmount="34"
+   crs:GrainSize="32"
+   crs:GrainFrequency="55">
+   <crs:Name><rdf:Alt><rdf:li xml:lang="x-default">Ilford Delta 100 · Grão 300</rdf:li></rdf:Alt></crs:Name>
+   <crs:ShortName><rdf:Alt><rdf:li xml:lang="x-default">Delta 100 · 300</rdf:li></rdf:Alt></crs:ShortName>
+   <crs:SortName><rdf:Alt><rdf:li xml:lang="x-default">Ilford-Delta 100-0300</rdf:li></rdf:Alt></crs:SortName>
+   <crs:Group><rdf:Alt><rdf:li xml:lang="x-default">Film Analogico</rdf:li></rdf:Alt></crs:Group>
+   <crs:ToneCurvePV2012>
+    <rdf:Seq>
+     <rdf:li>0, 4</rdf:li>
+     <rdf:li>64, 54</rdf:li>
+     <rdf:li>128, 128</rdf:li>
+     <rdf:li>192, 202</rdf:li>
+     <rdf:li>255, 252</rdf:li>
+    </rdf:Seq>
+   </crs:ToneCurvePV2012>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>
