@@ -9,7 +9,10 @@
     ws: null,
     conectado: false,
     estado: null,
-    aba: 'pistas',
+    aba: 'casa',
+    comodo: null,
+    suspeito: null,
+    achado: null,
     form: {}, // objetivoId -> { perguntaId: indice | [indices] }
     vistas: new Set(),
     rascunhoNota: '',
@@ -274,8 +277,8 @@
 
   function cartaoModo(e, souAnfitriao) {
     const opcoes = [
-      ['dividido', 'Pistas divididas', 'Cada pista vai para um de vocês, que lê em voz alta ou envia ao grupo. Obriga todo mundo a conversar. Recomendado.'],
-      ['aberto', 'Todos veem tudo', 'Todas as pistas aparecem para todos. Mais simples, bom para crianças pequenas.'],
+      ['dividido', 'Pistas divididas', 'Quem acha a pista fica com ela e decide quando mostrar. Obriga todo mundo a conversar. Recomendado.'],
+      ['aberto', 'Todos veem tudo', 'O que um achar, todos veem na hora. Mais simples, bom para crianças pequenas.'],
     ];
     return h(
       'div',
@@ -311,7 +314,7 @@
     const nova = visivel && !S.vistas.has(p.id);
     return h(
       'div',
-      { class: 'pista' + (p.doMeu ? ' minha' : '') + (nova ? ' nova' : '') },
+      { class: 'pista t-' + p.tipo.normalize('NFD').replace(/[^A-Za-z]/g, '').toLowerCase() + (p.doMeu ? ' minha' : '') + (nova ? ' nova' : '') },
       h(
         'div',
         { class: 'pista-cab' },
@@ -331,7 +334,7 @@
                 class: 'mini',
                 onclick: () => {
                   enviar({ tipo: 'compartilhar', pistaId: p.id });
-                  toast('Enviada! Agora todos veem em "Pistas do grupo".');
+                  toast('Enviada! Agora todos veem na aba Pistas.');
                 },
               },
               'Enviar para o grupo'
@@ -361,7 +364,7 @@
 
     if (aberto) {
       return [
-        h('div', { class: 'suave' }, 'Todas as pistas do caso aparecem aqui, para todos. As mais novas ficam no topo.'),
+        h('div', { class: 'suave' }, 'Tudo o que vocês acharem aparece aqui, para todos.'),
         doGrupo.map(cartaoPista),
       ];
     }
@@ -369,7 +372,7 @@
       h(
         'div',
         { class: 'suave' },
-        'As pistas foram divididas entre vocês. Leiam as suas em voz alta ou toquem em "Enviar para o grupo". Elas vão para a seção "Pistas do grupo", que todos veem.'
+        'O que você achar fica só com você até tocar em "Enviar para o grupo".'
       ),
       secao('Só você está vendo', 'Ainda ninguém mais viu estas pistas.', minhas, null),
       secao('Pistas do grupo (todos veem)', null, doGrupo, 'Nenhuma pista foi enviada ainda.'),
@@ -377,16 +380,156 @@
     ];
   }
 
+  // ---------- casa ----------
+  function arte(classe, svgTexto) {
+    const el = h('div', { class: classe });
+    el.innerHTML = svgTexto; // só desenhos fixos de art.js
+    return el;
+  }
+
+  function vasculharObjeto(o) {
+    S.achado = o.id;
+    if (o.por) return render();
+    enviar({ tipo: 'vasculhar', objetoId: o.id });
+  }
+
+  function cartaoAchado(e) {
+    const o = e.objetos.find((x) => x.id === S.achado);
+    if (!o || !o.por) return null;
+    const pista = o.pista && e.pistas.find((p) => p.id === o.pista);
+    const fechar = () => {
+      S.achado = null;
+      render();
+    };
+    return h(
+      'div',
+      { class: 'fundo-modal', onclick: (ev) => ev.target === ev.currentTarget && fechar() },
+      h(
+        'div',
+        { class: 'modal', role: 'dialog' },
+        h('h3', null, o.nome),
+        pista ? cartaoPista(pista) : h('p', null, o.comentario || 'Nada aqui.'),
+        h('button', { class: 'sec', onclick: fechar }, 'Fechar')
+      )
+    );
+  }
+
+  function abaCasa(e) {
+    const faltam = (id) => e.objetos.filter((o) => o.comodo === id && !o.por).length;
+    if (!S.comodo) {
+      return [
+        h('div', { class: 'suave' }, 'Toquem num cômodo para vasculhar. O número mostra quantas coisas ainda não foram olhadas.'),
+        h(
+          'div',
+          { class: 'planta' },
+          e.comodos.map((c) =>
+            h(
+              'button',
+              { class: 'comodo c-' + c.id, onclick: () => ((S.comodo = c.id), render(), window.scrollTo(0, 0)) },
+              arte('mini-arte', window.ARTE.comodo(c.id)),
+              h('span', { class: 'rotulo' }, c.nome),
+              faltam(c.id) ? h('span', { class: 'conta' }, faltam(c.id)) : h('span', { class: 'conta feito' }, '✓')
+            )
+          )
+        ),
+      ];
+    }
+    const comodo = e.comodos.find((c) => c.id === S.comodo);
+    const objetos = e.objetos.filter((o) => o.comodo === S.comodo);
+    return [
+      h('button', { class: 'sec mini volta', onclick: () => ((S.comodo = null), render()) }, '← Planta da casa'),
+      h('h2', null, comodo.nome),
+      h(
+        'div',
+        { class: 'cena' },
+        arte('cena-arte', window.ARTE.comodo(comodo.id)),
+        objetos.map((o) =>
+          h('button', {
+            class: 'ponto-obj' + (o.por ? ' visto' : ''),
+            style: 'left:' + o.x + '%;top:' + o.y + '%',
+            'aria-label': o.nome,
+            onclick: () => vasculharObjeto(o),
+          })
+        )
+      ),
+      h(
+        'div',
+        { class: 'lista-objetos' },
+        objetos.map((o) =>
+          h(
+            'button',
+            { class: 'sec objeto', onclick: () => vasculharObjeto(o) },
+            h('span', null, o.nome),
+            h('span', { class: 'suave' }, o.por ? 'olhado por ' + o.por : 'vasculhar')
+          )
+        )
+      ),
+    ];
+  }
+
+  // ---------- suspeitos e interrogatório ----------
+  function interrogatorio(e, s) {
+    const minhasProvas = e.pistas.filter((p) => pistaVisivel(p));
+    const confrontos = e.confrontos.filter((c) => c.suspeito === s.id);
+    return h(
+      'div',
+      { class: 'interrogatorio' },
+      h('div', { class: 'fase-titulo' }, 'Perguntas'),
+      e.perguntas
+        .filter((q) => q.suspeito === s.id)
+        .map((q) => {
+          if (!q.por) {
+            return h('button', { class: 'sec pergunta-btn', onclick: () => enviar({ tipo: 'perguntar', perguntaId: q.id }) }, q.texto);
+          }
+          const pista = q.pista && e.pistas.find((p) => p.id === q.pista);
+          return h(
+            'div',
+            { class: 'fala' },
+            h('div', { class: 'quem' }, q.por + ' perguntou: ' + q.texto),
+            pista ? cartaoPista(pista) : h('div', null, q.resposta)
+          );
+        }),
+      h('div', { class: 'fase-titulo' }, 'Mostrar uma prova'),
+      minhasProvas.length
+        ? h(
+            'select',
+            {
+              'aria-label': 'Escolha a prova',
+              onchange: (ev) => {
+                if (ev.target.value) enviar({ tipo: 'confrontar', suspeitoId: s.id, pistaId: ev.target.value });
+              },
+            },
+            h('option', { value: '' }, 'Escolher pista (todos verão)'),
+            minhasProvas.map((p) => h('option', { value: p.id }, p.titulo))
+          )
+        : h('div', { class: 'suave' }, 'Vocês ainda não têm provas.'),
+      confrontos
+        .slice()
+        .reverse()
+        .map((c) => {
+          const pista = e.pistas.find((p) => p.id === c.pista);
+          return h(
+            'div',
+            { class: 'fala' },
+            h('div', { class: 'quem' }, c.por + ' mostrou: ' + (pista ? pista.titulo : '')),
+            h('div', null, c.resposta)
+          );
+        })
+    );
+  }
+
   function abaSuspeitos(e) {
     return [
-      h('div', { class: 'suave' }, 'As marcações valem para todo o grupo. Use para organizar as suspeitas.'),
+      h('div', { class: 'suave' }, 'Interroguem cada um. As marcações valem para todo o grupo.'),
       ...e.suspeitos.map((s) => {
         const marca = e.marcas[s.id] || 'neutro';
+        const aberto = S.suspeito === s.id;
+        const novas = e.perguntas.filter((q) => q.suspeito === s.id && !q.por).length;
         const botao = (st, rotulo) =>
           h(
             'button',
             {
-              class: marca === st && st !== 'neutro' ? `m-${st}` : marca === st ? 'm-neutro' : '',
+              class: marca === st ? 'm-' + st : '',
               onclick: () => enviar({ tipo: 'marcar', suspeitoId: s.id, status: st }),
             },
             rotulo
@@ -397,10 +540,16 @@
           h(
             'div',
             { class: 'susp-cab' },
-            h('div', { class: 'av' }, s.emoji),
-            h('div', null, h('div', { class: 'nm' }, `${s.nome}, ${s.idade}`), h('div', { class: 'pp' }, s.papel))
+            arte('av', window.ARTE.retrato(s.id)),
+            h('div', null, h('div', { class: 'nm' }, s.nome + ', ' + s.idade), h('div', { class: 'pp' }, s.papel))
           ),
           h('p', null, s.ficha),
+          h(
+            'button',
+            { class: aberto ? 'sec' : '', onclick: () => ((S.suspeito = aberto ? null : s.id), render()) },
+            aberto ? 'Encerrar conversa' : 'Interrogar' + (novas ? ' (' + novas + ')' : '')
+          ),
+          aberto ? interrogatorio(e, s) : null,
           h('div', { class: 'marcas' }, botao('suspeito', 'Suspeito'), botao('neutro', 'Neutro'), botao('descartado', 'Descartado'))
         );
       }),
@@ -570,13 +719,16 @@
     if (S.aba === 'pistas') visiveis.forEach((p) => S.vistas.add(p.id));
 
     const abas = [
+      { id: 'casa', ic: '🏠', nome: 'Casa' },
       { id: 'pistas', ic: '🗂️', nome: 'Pistas', badge: S.aba === 'pistas' ? 0 : naoVistas },
       { id: 'suspeitos', ic: '👥', nome: 'Suspeitos' },
       { id: 'investigar', ic: '🔍', nome: 'Investigar' },
       { id: 'caderno', ic: '📝', nome: 'Caderno' },
     ];
     const corpo =
-      S.aba === 'pistas'
+      S.aba === 'casa'
+        ? abaCasa(e)
+        : S.aba === 'pistas'
         ? abaPistas(e)
         : S.aba === 'suspeitos'
           ? abaSuspeitos(e)
@@ -601,6 +753,7 @@
       ),
       h('div', { class: 'progresso' }, barras),
       h('div', { class: 'conteudo' }, corpo),
+      cartaoAchado(e),
       h(
         'nav',
         { class: 'nav' },
@@ -613,6 +766,8 @@
               {
                 class: S.aba === a.id ? 'ativa' : '',
                 onclick: () => {
+                  if (S.aba === a.id) S.comodo = null;
+                  S.achado = null;
                   S.aba = a.id;
                   render();
                   window.scrollTo(0, 0);

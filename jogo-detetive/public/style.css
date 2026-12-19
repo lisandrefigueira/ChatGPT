@@ -569,3 +569,42 @@ button:disabled {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* ---------- planta e cômodos ---------- */
+.planta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #0d0b09; border: 4px solid #6d5a45; border-radius: 10px; padding: 6px; }
+.planta .comodo { position: relative; padding: 0; overflow: hidden; background: var(--painel-2); border-radius: 6px; color: var(--texto); }
+.mini-arte svg, .cena-arte svg { display: block; width: 100%; height: auto; }
+.comodo .rotulo { display: block; padding: 6px 4px; font-size: 14px; }
+.comodo .conta { position: absolute; top: 6px; right: 6px; min-width: 24px; height: 24px; border-radius: 12px; background: var(--verm); color: #fff; font-size: 13px; line-height: 24px; }
+.comodo .conta.feito { background: #2f6b47; }
+button.volta { align-self: flex-start; }
+.cena { position: relative; border: 4px solid #6d5a45; border-radius: 10px; overflow: hidden; }
+.cena .ponto-obj { position: absolute; width: 34px; height: 34px; min-height: 0; padding: 0; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(224, 178, 90, 0.3); border: 2px solid #ffe2a0; animation: pulsar 1.8s infinite; }
+.cena .ponto-obj.visto { background: rgba(0, 0, 0, 0.25); border-color: rgba(255, 255, 255, 0.45); animation: none; }
+@keyframes pulsar { 0% { box-shadow: 0 0 0 0 rgba(255, 226, 160, 0.8); } 100% { box-shadow: 0 0 0 12px rgba(255, 226, 160, 0); } }
+.lista-objetos { display: flex; flex-direction: column; gap: 8px; }
+button.objeto { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
+.fundo-modal { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.75); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal { width: 100%; max-width: 520px; max-height: 85vh; overflow: auto; background: var(--painel); border: 1px solid var(--ouro-esc); border-radius: var(--raio); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.modal > * { flex: none; }
+
+/* ---------- interrogatório ---------- */
+.susp-cab .av { overflow: hidden; width: 72px; height: 72px; }
+.susp-cab .av svg { width: 100%; height: 100%; }
+.interrogatorio { display: flex; flex-direction: column; gap: 8px; }
+.fala { background: var(--painel-2); border-radius: 12px; padding: 10px 12px; }
+.fala .quem { font-size: 12px; color: var(--ouro); margin-bottom: 4px; }
+select { width: 100%; min-height: 48px; padding: 10px; font: inherit; background: var(--painel-2); color: var(--texto); border: 1px solid var(--linha); border-radius: 12px; }
+
+/* ---------- aparência das pistas ---------- */
+.pista:is(.t-documento, .t-laudo, .t-registro, .t-recibo, .t-planta, .t-depoimento) { background: #f3ecdc; color: #2b2418; }
+.pista:is(.t-documento, .t-laudo, .t-registro, .t-recibo, .t-planta, .t-depoimento) :is(.tp, .suave, .trancada) { color: #6b5d45; }
+.pista:is(.t-recibo, .t-registro) { font-family: ui-monospace, Menlo, Consolas, monospace; border-style: dashed; }
+.pista.t-laudo { position: relative; border-top: 8px solid #35566b; }
+.pista.t-laudo::after { content: 'PERÍCIA'; position: absolute; right: 10px; bottom: 6px; color: #b0392c; border: 3px double #b0392c; padding: 1px 8px; font-weight: 800; font-size: 12px; transform: rotate(-8deg); opacity: 0.8; }
+.pista.t-laudo .texto { padding-bottom: 28px; }
+.pista.t-documento .texto { font-family: Georgia, serif; }
+.pista.t-depoimento { font-family: Georgia, 'Times New Roman', serif; border-left: 6px solid #9c4a35; }
+.pista.t-mensagem .texto { background: #1f4d3f; border-radius: 14px 14px 14px 3px; padding: 10px 12px; }
+.pista.t-foto .texto { background: #fff; color: #222; border: 8px solid #fff; border-bottom-width: 26px; transform: rotate(-0.8deg); }
+.pista.t-evidencia { border: 3px dashed #e0b25a; }

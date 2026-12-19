@@ -9,8 +9,8 @@ O primeiro caso é **"O Último Almoço de Domingo"**: um empresário aparece mo
 1. Uma pessoa abre o site, digita o nome e toca em **Criar uma sala nova**. Aparece um código de 4 letras.
 2. Os outros abrem o mesmo site, digitam o nome e o código (ou tocam no link de convite).
 3. O anfitrião toca em **Começar a investigação**.
-4. Cada pista é entregue a **um** jogador. Quem recebe lê em voz alta ou toca em "Mostrar para o grupo".
-5. Na aba **Investigar** o grupo combina uma teoria e a apresenta ao **Delegado**. Ele diz quantas respostas estão certas, sem dizer quais. Quando acertam, libera novas pistas e o próximo objetivo.
+4. Na aba **Casa**, cada um entra num cômodo e vasculha os objetos. Na aba **Suspeitos**, interroga as pessoas e mostra provas. Quem acha uma pista lê em voz alta ou toca em "Enviar para o grupo".
+5. Na aba **Investigar** o grupo combina uma teoria e a apresenta ao **Delegado**. Ele diz quantas respostas estão certas, sem dizer quais. Quando acertam, libera coisas novas para achar e o próximo objetivo.
 6. São 3 objetivos. No fim aparece o epílogo, com a pontuação (dicas usadas e teorias erradas).
 
 Quem fecha o navegador ou perde o sinal volta sozinho para a mesma sala, com as mesmas pistas.
@@ -48,7 +48,7 @@ Dica: no celular, "Adicionar à tela inicial" instala o jogo como se fosse um ap
 
 - `server/caso.js`: **todo o conteúdo do caso** (suspeitos, pistas, objetivos, dicas, epílogo). É o único arquivo que precisa mudar para criar um caso novo.
 - `server/index.js`: salas, sincronização e validação das respostas. O gabarito, as dicas e as pistas ainda não liberadas **nunca saem do servidor**, então ninguém descobre a solução inspecionando o celular.
-- `public/`: a interface (HTML, CSS e JavaScript puros, pensada para celular).
+- `public/`: a interface (HTML, CSS e JavaScript puros, pensada para celular). `public/art.js` tem os retratos e os cômodos desenhados.
 - `test/jogo.test.js`: teste automático do fluxo completo.
 
 ## Criar outros casos

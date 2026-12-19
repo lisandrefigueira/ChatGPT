@@ -52,6 +52,9 @@ function novaSala() {
     chat: [], // { de: 'delegado' | nome, texto, quando }
     caderno: [], // { autor, texto, quando }
     marcas: {}, // suspeitoId -> 'neutro'|'suspeito'|'descartado'
+    vasculhados: {}, // objetoId -> nome de quem vasculhou
+    perguntadas: {}, // perguntaId -> nome de quem perguntou
+    confrontos: [],
     finalizado: false,
   };
   salas.set(codigo, sala);
@@ -83,17 +86,37 @@ function objetivoAtual(sala) {
   return caso.objetivos.find((o) => !sala.objetivosResolvidos.includes(o.id)) || null;
 }
 
-function liberarPistasDaFase(sala, fase) {
-  const novas = caso.pistas.filter((p) => p.fase === fase);
-  const conectados = sala.jogadores.length ? sala.jogadores : [];
-  // distribui em rodízio, embaralhando para variar entre partidas
-  const ordem = [...conectados].sort(() => crypto.randomInt(3) - 1);
-  novas.forEach((p, i) => {
-    sala.pistasLiberadas.push({
-      id: p.id,
-      dono: ordem.length ? ordem[i % ordem.length].id : null,
-      compartilhada: sala.modo === 'aberto',
-    });
+// Uma pista só entra no jogo quando alguém a encontra.
+function achar(sala, jogador, pistaId) {
+  if (sala.pistasLiberadas.some((x) => x.id === pistaId)) return;
+  sala.pistasLiberadas.push({ id: pistaId, dono: jogador.id, compartilhada: sala.modo === 'aberto' });
+}
+
+function vasculhar(sala, jogador, objetoId) {
+  const o = caso.objetos.find((x) => x.id === objetoId);
+  if (!sala.iniciado || !o || o.fase > sala.fase || sala.vasculhados[o.id]) return;
+  sala.vasculhados[o.id] = jogador.nome;
+  if (o.pista) achar(sala, jogador, o.pista);
+}
+
+function perguntar(sala, jogador, perguntaId) {
+  const q = caso.perguntas.find((x) => x.id === perguntaId);
+  if (!sala.iniciado || !q || q.fase > sala.fase || sala.perguntadas[q.id]) return;
+  sala.perguntadas[q.id] = jogador.nome;
+  if (q.pista) achar(sala, jogador, q.pista);
+}
+
+function confrontar(sala, jogador, suspeitoId, pistaId) {
+  if (!caso.suspeitos.some((s) => s.id === suspeitoId)) return;
+  const l = sala.pistasLiberadas.find((x) => x.id === pistaId);
+  if (!l || (l.dono !== jogador.id && !l.compartilhada)) return;
+  if (sala.confrontos.some((c) => c.suspeito === suspeitoId && c.pista === pistaId)) return;
+  l.compartilhada = true; // prova mostrada vira pública
+  sala.confrontos.push({
+    suspeito: suspeitoId,
+    pista: pistaId,
+    por: jogador.nome,
+    resposta: caso.reacoes[suspeitoId + ':' + pistaId] || caso.semReacao,
   });
 }
 
@@ -101,10 +124,9 @@ function iniciar(sala) {
   if (sala.jogadores.length < 2) sala.modo = 'aberto'; // sozinho não há com quem dividir
   sala.iniciado = true;
   sala.fase = 1;
-  liberarPistasDaFase(sala, 1);
   msgDelegado(
     sala,
-    'Aqui é o Delegado. Cada um de vocês recebeu algumas pistas. Leiam para o grupo, comparem e me tragam as teorias. Só libero o próximo passo quando estiverem certos.'
+    'Aqui é o Delegado. Vasculhem a casa e interroguem as pessoas. Quem achar uma pista, mostre ao grupo. Tragam as teorias: só libero o próximo passo quando estiverem certos.'
   );
 }
 
@@ -145,8 +167,7 @@ function responder(sala, jogador, objId, respostas) {
     const proximo = caso.objetivos.find((o) => !sala.objetivosResolvidos.includes(o.id));
     if (proximo) {
       sala.fase = proximo.fase;
-      liberarPistasDaFase(sala, proximo.fase);
-      msgDelegado(sala, `Novas pistas liberadas. ${proximo.titulo}.`);
+      msgDelegado(sala, `Há coisas novas para achar na casa. ${proximo.titulo}.`);
     } else {
       sala.finalizado = true;
     }
@@ -219,6 +240,36 @@ function visao(sala, jogadorId) {
     chat: sala.chat.slice(-60),
     caderno: sala.caderno.slice(-100),
     marcas: sala.marcas,
+    comodos: caso.comodos,
+    objetos: caso.objetos
+      .filter((o) => o.fase <= sala.fase)
+      .map((o) => {
+        const por = sala.vasculhados[o.id] || null;
+        return {
+          id: o.id,
+          comodo: o.comodo,
+          nome: o.nome,
+          x: o.x,
+          y: o.y,
+          por,
+          pista: por ? o.pista || null : null,
+          comentario: por ? o.comentario || null : null,
+        };
+      }),
+    perguntas: caso.perguntas
+      .filter((q) => q.fase <= sala.fase)
+      .map((q) => {
+        const por = sala.perguntadas[q.id] || null;
+        return {
+          id: q.id,
+          suspeito: q.suspeito,
+          texto: q.texto,
+          por,
+          pista: por ? q.pista || null : null,
+          resposta: por ? q.resposta || null : null,
+        };
+      }),
+    confrontos: sala.confrontos,
   };
   if (sala.finalizado) {
     estado.epilogo = caso.epilogo;
@@ -296,6 +347,15 @@ function tratar(ws, ctx, msg) {
       if (sala.iniciado || jogador.id !== sala.anfitriao) return;
       if (!['dividido', 'aberto'].includes(msg.modo)) return;
       sala.modo = msg.modo;
+      break;
+    case 'vasculhar':
+      vasculhar(sala, jogador, msg.objetoId);
+      break;
+    case 'perguntar':
+      perguntar(sala, jogador, msg.perguntaId);
+      break;
+    case 'confrontar':
+      confrontar(sala, jogador, msg.suspeitoId, msg.pistaId);
       break;
     case 'compartilhar': {
       const l = sala.pistasLiberadas.find((x) => x.id === msg.pistaId);

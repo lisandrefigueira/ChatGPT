@@ -257,6 +257,82 @@ const pistas = [
   },
 ];
 
+// ---------- Casa explorável ----------
+// Cada objeto aparece a partir da sua fase. x/y = posição (%) no desenho do cômodo.
+const comodos = [
+  { id: 'escritorio', nome: 'Escritório' },
+  { id: 'hall', nome: 'Hall' },
+  { id: 'jantar', nome: 'Sala de jantar' },
+  { id: 'cozinha', nome: 'Cozinha' },
+  { id: 'terraco', nome: 'Terraço' },
+  { id: 'jardim', nome: 'Jardim lateral' },
+  { id: 'piscina', nome: 'Piscina' },
+  { id: 'portao', nome: 'Portão' },
+];
+
+const objetos = [
+  // fase 1
+  { id: 'porta_comprimidos', comodo: 'escritorio', fase: 1, x: 40, y: 56, nome: 'Porta-comprimidos', pista: 'p05' },
+  { id: 'poltrona', comodo: 'escritorio', fase: 1, x: 82, y: 68, nome: 'Poltrona', comentario: 'O jornal de domingo, dobrado na página de esportes. Nada fora do lugar.' },
+  { id: 'envelope', comodo: 'hall', fase: 1, x: 66, y: 62, nome: 'Envelope da delegacia', pista: 'p01' },
+  { id: 'quadro', comodo: 'hall', fase: 1, x: 30, y: 30, nome: 'Quadro na parede', pista: 'p07' },
+  { id: 'celular_mesa', comodo: 'jantar', fase: 1, x: 52, y: 60, nome: 'Celular esquecido na mesa', pista: 'p04' },
+  { id: 'cristaleira', comodo: 'jantar', fase: 1, x: 84, y: 40, nome: 'Cristaleira', comentario: 'A louça do almoço já foi lavada e guardada.' },
+  { id: 'gaveta_receita', comodo: 'cozinha', fase: 1, x: 30, y: 68, nome: 'Gaveta dos remédios', pista: 'p03' },
+  { id: 'panelas', comodo: 'cozinha', fase: 1, x: 70, y: 52, nome: 'Panelas do almoço', comentario: 'Sobrou frango com quiabo. A perícia já testou: nada de errado com a comida.' },
+  { id: 'cadeira_terraco', comodo: 'terraco', fase: 1, x: 35, y: 68, nome: 'Espreguiçadeira', comentario: 'Daqui não dá para ver a porta do escritório.' },
+  { id: 'porta_jardim', comodo: 'jardim', fase: 1, x: 74, y: 50, nome: 'Porta do escritório', comentario: 'Só abre por dentro. A chave fica pendurada ao lado.' },
+  { id: 'boia', comodo: 'piscina', fase: 1, x: 40, y: 66, nome: 'Boia', comentario: 'Ainda molhada. As crianças brincaram a tarde toda.' },
+  { id: 'interfone', comodo: 'portao', fase: 1, x: 76, y: 50, nome: 'Interfone', comentario: 'A portaria é virtual. O painel do portão guarda registros, mas está bloqueado. A perícia vai liberar.' },
+  // fase 2
+  { id: 'casaco', comodo: 'hall', fase: 2, x: 84, y: 46, nome: 'Casaco com carteira', pista: 'p09' },
+  { id: 'bolsa', comodo: 'hall', fase: 2, x: 48, y: 74, nome: 'Bolsa de Marta', pista: 'p13' },
+  { id: 'celular_carregando', comodo: 'jantar', fase: 2, x: 16, y: 66, nome: 'Celular de Rogério carregando', pista: 'p10' },
+  { id: 'conta_telefone', comodo: 'terraco', fase: 2, x: 66, y: 60, nome: 'Extrato do telefone', pista: 'p11' },
+  { id: 'celular_crianca', comodo: 'piscina', fase: 2, x: 80, y: 58, nome: 'Celular da prima', pista: 'p12' },
+  // fase 3
+  { id: 'painel_portao', comodo: 'portao', fase: 3, x: 24, y: 52, nome: 'Painel do portão (liberado)', pista: 'p16' },
+  { id: 'embaixo_mesa', comodo: 'escritorio', fase: 3, x: 52, y: 84, nome: 'Embaixo da mesa', pista: 'p17' },
+  { id: 'gaveta_agenda', comodo: 'escritorio', fase: 3, x: 62, y: 66, nome: 'Gaveta da escrivaninha', pista: 'p18' },
+  { id: 'computador', comodo: 'escritorio', fase: 3, x: 62, y: 46, nome: 'Computador', pista: 'p19' },
+  { id: 'arquivo', comodo: 'escritorio', fase: 3, x: 14, y: 54, nome: 'Arquivo de pastas', pista: 'p20' },
+];
+
+// ---------- Interrogatório ----------
+// Com "pista": a resposta vira um depoimento de quem perguntou. Sem: fica no registro do grupo.
+const perguntas = [
+  { id: 'i_neide_tarde', suspeito: 'neide', fase: 1, texto: 'O que aconteceu à tarde?', pista: 'p02' },
+  { id: 'i_marta_remedio', suspeito: 'marta', fase: 1, texto: 'Quem cuida dos remédios?', pista: 'p06' },
+  { id: 'i_helena_tarde', suspeito: 'helena', fase: 1, texto: 'Onde você passou a tarde?', pista: 'p08' },
+  { id: 'i_rogerio_pai', suspeito: 'rogerio', fase: 1, texto: 'Como foi a conversa com seu pai?', resposta: 'Pedi dinheiro, ele disse não na frente de todo mundo. Fiquei com raiva, sim. Raiva não é crime.' },
+  { id: 'i_tiago_tio', suspeito: 'tiago', fase: 1, texto: 'Você era próximo do seu tio?', resposta: 'Ele me criou depois que meu pai morreu. Eu... ando preocupado com umas coisas da empresa. Deixa para lá.' },
+  { id: 'i_claudio_amigo', suspeito: 'claudio', fase: 1, texto: 'Há quanto tempo conhecia Augusto?', resposta: 'Mais de vinte anos. Cuidei de cada contrato dele. Perdi um irmão hoje.' },
+  { id: 'i_claudio_domingo', suspeito: 'claudio', fase: 2, texto: 'Que horas você esteve na casa?', pista: 'p14' },
+  { id: 'i_neide_xicaras', suspeito: 'neide', fase: 2, texto: 'Notou algo estranho ao recolher a bandeja?', pista: 'p15' },
+  { id: 'i_rogerio_onde', suspeito: 'rogerio', fase: 2, texto: 'Onde você esteve depois de sair?', resposta: 'Peguei o carro e saí às 14h10 para esfriar a cabeça. Se duvidam, olhem minha carteira. O casaco ficou no hall quando voltei à noite.' },
+  { id: 'i_tiago_piscina', suspeito: 'tiago', fase: 2, texto: 'O que fez à tarde?', resposta: 'Fiquei na piscina com as crianças. Minha priminha não largava o celular, deve ter foto.' },
+  { id: 'i_claudio_instituto', suspeito: 'claudio', fase: 3, texto: 'Conhece o Instituto Vida Plena?', resposta: 'Uma obra social que o Augusto apoiava. Não vejo o que isso tem a ver com um problema de coração.' },
+  { id: 'i_tiago_segredo', suspeito: 'tiago', fase: 3, texto: 'O que estava escondendo?', resposta: 'Mandei um e-mail para o tio no sábado sobre dinheiro saindo da empresa. Está no computador dele. Tive medo de estar errado.' },
+];
+
+// Mostrar uma prova a um suspeito. Nunca entrega o culpado.
+const reacoes = {
+  'marta:p05': 'Azul? Comprido? Eu nunca vi esse comprimido. O que coloquei de manhã era branco e redondo, está na foto!',
+  'marta:p13': 'Está vendo? Fiquei no salão. Saí daqui antes das três.',
+  'neide:p05': 'Meu Deus. O porta-comprimidos estava na mesa quando levei o café. Não mexi em nada.',
+  'neide:p15': 'É o que eu disse: duas xícaras usadas. Eu não tomo café na xícara dos patrões.',
+  'helena:p11': 'Quarenta e nove minutos. Meu marido pode confirmar cada um deles.',
+  'rogerio:p09': 'Posto em Itatiba, 14h48. Eu falei que estava longe.',
+  'rogerio:p10': 'É, devo dinheiro. Por isso precisava do meu pai vivo para mudar de ideia.',
+  'tiago:p12': 'Essa careta... fui eu mesmo. Não saí de perto das crianças.',
+  'tiago:p19': 'Sim, fui eu que escrevi. Olhem quem aprovava os repasses.',
+  'claudio:p16': '(Ele demora a responder.) Esses portões eletrônicos erram o relógio. Não vou discutir isso sem um colega presente.',
+  'claudio:p17': 'Minha caneta? Devo ter esquecido em alguma visita antiga. Augusto vivia pegando as minhas coisas.',
+  'claudio:p20': '(Ele ajeita os óculos.) Ser administrador de uma associação não é crime.',
+  'claudio:p19': 'O rapaz é jovem e se assusta com planilha. Eu explicaria tudo ao Augusto.',
+};
+const semReacao = 'Não sei o que isso tem a ver comigo.';
+
 // Objetivos. Cada objetivo tem perguntas; o Delegado diz quantas respostas estão certas.
 const objetivos = [
   {
@@ -394,4 +470,4 @@ const epilogo = {
   ],
 };
 
-module.exports = { suspeitos, introducao, pistas, objetivos, epilogo };
+module.exports = { suspeitos, introducao, pistas, objetivos, epilogo, comodos, objetos, perguntas, reacoes, semReacao };
