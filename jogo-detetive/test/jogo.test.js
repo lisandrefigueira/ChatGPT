@@ -123,11 +123,27 @@ const espera = (ms = 80) => new Promise((r) => setTimeout(r, ms));
   assert.ok(ana.estado.resultado.titulo);
   assert.equal(ana.estado.objetivo, null);
 
-  // jogo solo
+  // modo "aberto": todos veem tudo; só o anfitrião escolhe, e só antes de começar
+  const x1 = cliente(porta), x2 = cliente(porta); await Promise.all([x1.pronto, x2.pronto]);
+  x1.enviar({ tipo: 'criar', nome: 'X1' }); await espera();
+  x2.enviar({ tipo: 'entrar', codigo: x1.estado.codigo, nome: 'X2' }); await espera();
+  assert.equal(x1.estado.modo, 'dividido');
+  x2.enviar({ tipo: 'modo', modo: 'aberto' }); await espera();
+  assert.equal(x1.estado.modo, 'dividido', 'só o anfitrião escolhe o modo');
+  x1.enviar({ tipo: 'modo', modo: 'aberto' }); await espera();
+  assert.equal(x2.estado.modo, 'aberto');
+  x1.enviar({ tipo: 'iniciar' }); await espera();
+  assert.equal(x2.estado.pistas.filter((p) => p.texto).length, fase1, 'modo aberto: todos veem tudo');
+  x1.enviar({ tipo: 'modo', modo: 'dividido' }); await espera();
+  assert.equal(x1.estado.modo, 'aberto', 'não muda o modo depois de começar');
+
+  // jogo solo: tudo já vem aberto, sem nada para compartilhar
   const solo = cliente(porta); await solo.pronto;
   solo.enviar({ tipo: 'criar', nome: 'Solo' }); await espera();
   solo.enviar({ tipo: 'iniciar' }); await espera();
+  assert.equal(solo.estado.modo, 'aberto');
   assert.equal(solo.estado.pistas.filter((p) => p.texto).length, fase1);
+  assert.ok(solo.estado.pistas.every((p) => p.compartilhada));
 
   // entrar depois de iniciado só com nome de quem já estava
   const intruso = cliente(porta); await intruso.pronto;

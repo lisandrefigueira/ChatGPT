@@ -64,7 +64,7 @@ const introducao = {
   texto: [
     'Domingo, 17h40. Na casa da família Ferraz, em Vila Serena, o almoço mensal já terminou há horas. Neide, a cozinheira, vai buscar a bandeja de café no escritório e encontra Augusto Ferraz, 68 anos, dono da Ferraz Distribuidora, caído ao lado da mesa.',
     'O médico fala em mal súbito. Ele tinha problema no coração. Mas o legista não gostou de alguns detalhes e a delegacia pediu ajuda de um grupo de detetives: vocês.',
-    'Este é um caso cooperativo. Conversem, comparem as pistas e levem as teorias ao Delegado. Ele só libera o próximo passo quando vocês acertarem. Cada pista é entregue a um de vocês, e é essa pessoa que decide quando compartilhar com o grupo.',
+    'Este é um caso cooperativo. Conversem, comparem as pistas e levem as teorias ao Delegado. Ele só libera o próximo passo quando vocês acertarem.',
   ],
 };
 

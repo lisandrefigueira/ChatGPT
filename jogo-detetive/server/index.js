@@ -43,6 +43,7 @@ function novaSala() {
     jogadores: [], // { id, nome, ws|null }
     anfitriao: null,
     iniciado: false,
+    modo: 'dividido', // 'dividido' (pistas repartidas) ou 'aberto' (todos veem tudo)
     fase: 0,
     pistasLiberadas: [], // { id, dono (jogador id), compartilhada }
     objetivosResolvidos: [],
@@ -91,12 +92,13 @@ function liberarPistasDaFase(sala, fase) {
     sala.pistasLiberadas.push({
       id: p.id,
       dono: ordem.length ? ordem[i % ordem.length].id : null,
-      compartilhada: false,
+      compartilhada: sala.modo === 'aberto',
     });
   });
 }
 
 function iniciar(sala) {
+  if (sala.jogadores.length < 2) sala.modo = 'aberto'; // sozinho não há com quem dividir
   sala.iniciado = true;
   sala.fase = 1;
   liberarPistasDaFase(sala, 1);
@@ -195,6 +197,7 @@ function visao(sala, jogadorId) {
     voce: jogadorId,
     anfitriao: sala.anfitriao,
     iniciado: sala.iniciado,
+    modo: sala.modo,
     finalizado: sala.finalizado,
     fase: sala.fase,
     jogadores: sala.jogadores.map((j) => ({ id: j.id, nome: j.nome, online: !!j.ws })),
@@ -288,6 +291,11 @@ function tratar(ws, ctx, msg) {
       if (sala.iniciado) return;
       if (jogador.id !== sala.anfitriao) return erro(ws, 'Só quem criou a sala pode iniciar.');
       iniciar(sala);
+      break;
+    case 'modo':
+      if (sala.iniciado || jogador.id !== sala.anfitriao) return;
+      if (!['dividido', 'aberto'].includes(msg.modo)) return;
+      sala.modo = msg.modo;
       break;
     case 'compartilhar': {
       const l = sala.pistasLiberadas.find((x) => x.id === msg.pistaId);

@@ -32,7 +32,7 @@
         else el.setAttribute(k, v === true ? '' : v);
       }
     }
-    for (const f of filhos.flat()) {
+    for (const f of filhos.flat(Infinity)) {
       if (f === null || f === undefined || f === false) continue;
       el.appendChild(typeof f === 'string' || typeof f === 'number' ? document.createTextNode(String(f)) : f);
     }
@@ -264,6 +264,7 @@
         )
       ),
       h('div', { class: 'cartao' }, e.introducao.map((t) => h('p', null, t))),
+      e.jogadores.length > 1 ? cartaoModo(e, souAnfitriao) : null,
       souAnfitriao
         ? h('button', { onclick: () => enviar({ tipo: 'iniciar' }) }, 'Começar a investigação')
         : h('p', { class: 'sub' }, 'Aguardando o anfitrião começar o caso...'),
@@ -271,8 +272,38 @@
     );
   }
 
+  function cartaoModo(e, souAnfitriao) {
+    const opcoes = [
+      ['dividido', 'Pistas divididas', 'Cada pista vai para um de vocês, que lê em voz alta ou envia ao grupo. Obriga todo mundo a conversar. Recomendado.'],
+      ['aberto', 'Todos veem tudo', 'Todas as pistas aparecem para todos. Mais simples, bom para crianças pequenas.'],
+    ];
+    return h(
+      'div',
+      { class: 'cartao' },
+      h('h3', null, 'Como vão receber as pistas?'),
+      opcoes.map(([id, nome, desc]) =>
+        h(
+          'div',
+          {
+            class: 'opcao' + (e.modo === id ? ' sel' : ''),
+            role: 'radio',
+            'aria-checked': e.modo === id ? 'true' : 'false',
+            onclick: () => (souAnfitriao ? enviar({ tipo: 'modo', modo: id }) : toast('Só o anfitrião escolhe.')),
+          },
+          h('span', { class: 'marca' }),
+          h('span', null, h('b', null, nome), h('br'), desc)
+        )
+      ),
+      souAnfitriao ? null : h('div', { class: 'suave' }, 'Quem escolhe é o anfitrião.')
+    );
+  }
+
   function pistaVisivel(p) {
     return typeof p.texto === 'string';
+  }
+
+  function e_modoDividido() {
+    return S.estado && S.estado.modo === 'dividido';
   }
 
   function cartaoPista(p) {
@@ -294,35 +325,56 @@
         ? h(
             'div',
             { style: 'margin-top:10px' },
-            h('div', { class: 'suave', style: 'margin-bottom:8px' }, 'Só você está vendo esta pista.'),
             h(
               'button',
-              { class: 'mini', onclick: () => enviar({ tipo: 'compartilhar', pistaId: p.id }) },
-              'Mostrar para o grupo'
+              {
+                class: 'mini',
+                onclick: () => {
+                  enviar({ tipo: 'compartilhar', pistaId: p.id });
+                  toast('Enviada! Agora todos veem em "Pistas do grupo".');
+                },
+              },
+              'Enviar para o grupo'
             )
           )
-        : p.doMeu
-          ? h('div', { class: 'suave', style: 'margin-top:8px' }, 'Você já compartilhou esta pista.')
+        : p.doMeu && e_modoDividido()
+          ? h('div', { class: 'suave', style: 'margin-top:8px' }, 'Você enviou esta pista ao grupo.')
           : null
     );
   }
 
+  function secao(titulo, explicacao, lista, vazio) {
+    if (!lista.length && !vazio) return [];
+    return [
+      h('div', { class: 'fase-titulo' }, titulo),
+      explicacao ? h('div', { class: 'suave' }, explicacao) : null,
+      lista.length ? lista.map(cartaoPista) : h('div', { class: 'suave' }, vazio),
+    ];
+  }
+
   function abaPistas(e) {
-    const fases = [...new Set(e.pistas.map((p) => p.fase))].sort((a, b) => b - a);
-    const nomes = { 1: 'Dossiê inicial', 2: 'Segunda etapa', 3: 'Etapa final' };
-    const doc = [];
-    doc.push(
+    const maisNovas = (a, b) => b.fase - a.fase;
+    const aberto = e.modo === 'aberto';
+    const doGrupo = e.pistas.filter((p) => pistaVisivel(p) && !(p.doMeu && !p.compartilhada)).sort(maisNovas);
+    const minhas = e.pistas.filter((p) => p.doMeu && !p.compartilhada).sort(maisNovas);
+    const comOutros = e.pistas.filter((p) => !pistaVisivel(p)).sort(maisNovas);
+
+    if (aberto) {
+      return [
+        h('div', { class: 'suave' }, 'Todas as pistas do caso aparecem aqui, para todos. As mais novas ficam no topo.'),
+        doGrupo.map(cartaoPista),
+      ];
+    }
+    return [
       h(
         'div',
         { class: 'suave' },
-        'Cada pista foi entregue a um de vocês. Leiam em voz alta ou toquem em "Mostrar para o grupo".'
-      )
-    );
-    for (const f of fases) {
-      doc.push(h('div', { class: 'fase-titulo' }, nomes[f] || `Etapa ${f}`));
-      e.pistas.filter((p) => p.fase === f).forEach((p) => doc.push(cartaoPista(p)));
-    }
-    return doc;
+        'As pistas foram divididas entre vocês. Leiam as suas em voz alta ou toquem em "Enviar para o grupo". Elas vão para a seção "Pistas do grupo", que todos veem.'
+      ),
+      secao('Só você está vendo', 'Ainda ninguém mais viu estas pistas.', minhas, null),
+      secao('Pistas do grupo (todos veem)', null, doGrupo, 'Nenhuma pista foi enviada ainda.'),
+      secao('Com outros jogadores', 'Peça para a pessoa ler em voz alta ou enviar ao grupo.', comOutros, null),
+    ];
   }
 
   function abaSuspeitos(e) {
