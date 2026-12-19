@@ -12,12 +12,12 @@
 
   // ---------- retratos ----------
   const gente = {
-    helena: { fundo: '#3d4a63', pele: '#e3b08c', cabelo: '#3a2317', estilo: 'chanel', roupa: '#1f2a44', batom: '#a94452', gola: '#f2ede4' },
-    rogerio: { fundo: '#4d5a45', pele: '#d9a07a', cabelo: '#4a2f1d', estilo: 'bone', roupa: '#7a3b2e', barba: '#5a3a26' },
-    marta: { fundo: '#6b4257', pele: '#f0c3a0', cabelo: '#b9783f', estilo: 'volume', roupa: '#7d2f52', batom: '#c0455e', brinco: '#e0b25a' },
-    tiago: { fundo: '#2f5560', pele: '#c98f68', cabelo: '#1c1410', estilo: 'curto', roupa: '#35606e', oculos: '#1c1410' },
-    neide: { fundo: '#6a5536', pele: '#8d5a3c', cabelo: '#9b948c', estilo: 'coque', roupa: '#efe6d8', avental: '#b85c38', batom: '#7a3a34' },
-    claudio: { fundo: '#43384f', pele: '#e8b998', cabelo: '#c9c4bd', estilo: 'calvo', roupa: '#6d6d73', gravata: '#7b2230', oculos: '#4a4a4a', bigode: '#bdb7ae' },
+    beatriz: { fundo: '#4a5a6e', pele: '#e8b998', cabelo: '#2b1a12', estilo: 'volume', roupa: '#e8c232', batom: '#b0485a' },
+    otavio: { fundo: '#5a3a42', pele: '#dca884', cabelo: '#8a8580', estilo: 'calvo', roupa: '#2f3b4a', bigode: '#8a8580', gola: '#f2ede4' },
+    lucia: { fundo: '#2f5548', pele: '#f0c3a0', cabelo: '#7a3f22', estilo: 'chanel', roupa: '#c9a13c', batom: '#a93244', brinco: '#e0b25a' },
+    caio: { fundo: '#3d4a63', pele: '#c98f68', cabelo: '#1c1410', estilo: 'bone', roupa: '#4d6b52', barba: '#2b1c14' },
+    ivone: { fundo: '#6a5536', pele: '#8d5a3c', cabelo: '#201612', estilo: 'coque', roupa: '#7fa8b5', avental: '#efe6d8', batom: '#7a3a34' },
+    sergio: { fundo: '#43384f', pele: '#e3b08c', cabelo: '#c9c4bd', estilo: 'curto', roupa: '#5b5b63', oculos: '#4a4a4a', gravata: '#2e5a7a' },
   };
 
   function retrato(id) {

@@ -588,6 +588,14 @@ button.objeto { display: flex; justify-content: space-between; align-items: cent
 .modal { width: 100%; max-width: 520px; max-height: 85vh; overflow: auto; background: var(--painel); border: 1px solid var(--ouro-esc); border-radius: var(--raio); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .modal > * { flex: none; }
 
+/* ---------- grade ---------- */
+.grade { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 10px 0 6px; }
+.grade th { font-size: 13px; font-weight: 600; padding: 2px; text-align: center; }
+.grade tr > th:first-child { width: 68px; text-align: left; }
+.grade td { border: 1px solid var(--linha); padding: 0; }
+.grade button.casa-grade { min-height: 44px; padding: 0; border-radius: 0; background: var(--painel); color: var(--verm); font-size: 20px; }
+.grade button.casa-grade.v { background: #23382b; color: var(--verde); }
+
 /* ---------- interrogatório ---------- */
 .susp-cab .av { overflow: hidden; width: 72px; height: 72px; }
 .susp-cab .av svg { width: 100%; height: 100%; }

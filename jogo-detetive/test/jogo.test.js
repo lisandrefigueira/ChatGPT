@@ -25,6 +25,7 @@ async function explorar(c) {
   for (const q of c.estado.perguntas) c.enviar({ tipo: 'perguntar', perguntaId: q.id });
   await espera(200);
 }
+const gabarito = (i) => caso.objetivos[i].perguntas.map((q) => q.correta);
 const atePista = (fase) => caso.pistas.filter((p) => p.fase <= fase).length;
 
 (async () => {
@@ -58,49 +59,59 @@ const atePista = (fase) => caso.pistas.filter((p) => p.fase <= fase).length;
   ana.enviar({ tipo: 'iniciar' }); await espera();
   assert.equal(ana.estado.iniciado, true);
 
+  const fontes = [...caso.objetos, ...caso.perguntas].filter((x) => x.pista);
+  for (const p of caso.pistas) {
+    assert.ok(fontes.some((x) => x.pista === p.id && x.fase <= p.fase), 'pista sem fonte na fase: ' + p.id);
+  }
+
   // ninguém começa com pista; achar é o que libera
   const fase1 = atePista(1);
   assert.equal(ana.estado.pistas.length, 0);
-  beto.enviar({ tipo: 'vasculhar', objetoId: 'porta_comprimidos' }); await espera();
-  assert.ok(beto.estado.pistas.find((p) => p.id === 'p05').texto);
-  assert.equal(ana.estado.pistas.find((p) => p.id === 'p05').texto, undefined, 'só quem achou lê');
+  const obj1 = caso.objetos.find((o) => o.fase === 1 && o.pista);
+  const id = obj1.pista;
+  const futuro = caso.objetos.find((o) => o.fase === 3);
+  beto.enviar({ tipo: 'vasculhar', objetoId: obj1.id }); await espera();
+  assert.ok(beto.estado.pistas.find((p) => p.id === id).texto);
+  assert.equal(ana.estado.pistas.find((p) => p.id === id).texto, undefined, 'só quem achou lê');
 
   // objeto e pergunta de fase futura não funcionam
-  ana.enviar({ tipo: 'vasculhar', objetoId: 'painel_portao' });
-  ana.enviar({ tipo: 'perguntar', perguntaId: 'i_claudio_domingo' }); await espera();
+  ana.enviar({ tipo: 'vasculhar', objetoId: futuro.id });
+  ana.enviar({ tipo: 'perguntar', perguntaId: caso.perguntas.find((q) => q.fase === 2).id }); await espera();
   assert.equal(ana.estado.pistas.length, 1);
 
   // confronto com prova que o jogador não vê é ignorado
-  ana.enviar({ tipo: 'confrontar', suspeitoId: 'marta', pistaId: 'p05' }); await espera();
+  ana.enviar({ tipo: 'confrontar', suspeitoId: caso.suspeitos[0].id, pistaId: id }); await espera();
   assert.equal(ana.estado.confrontos.length, 0);
 
   await explorar(ana);
   assert.equal(ana.estado.pistas.length, fase1, 'todas as pistas da fase 1 são alcançáveis');
+  const tardia = caso.pistas.find((p) => p.fase === 3).texto.slice(0, 30);
   for (const c of [ana, beto, caio]) {
     for (const raw of c.brutos) {
       assert.ok(!raw.includes('"correta"'), 'gabarito vazou');
-      assert.ok(!raw.includes('FRJ-4C21'), 'pista da fase 3 vazou antes da hora');
+      assert.ok(!raw.includes(tardia), 'pista da fase 3 vazou antes da hora');
       assert.ok(!raw.includes('"dicas"'), 'dicas vazaram');
-      assert.ok(!raw.includes('painel_portao'), 'objeto da fase 3 vazou antes da hora');
+      assert.ok(!raw.includes('"id":"' + futuro.id + '"'), 'objeto da fase 3 vazou antes da hora');
     }
   }
 
   // compartilhar: só o dono consegue
-  ana.enviar({ tipo: 'compartilhar', pistaId: 'p05' }); await espera();
-  assert.equal(caio.estado.pistas.find((p) => p.id === 'p05').texto, undefined);
-  beto.enviar({ tipo: 'compartilhar', pistaId: 'p05' }); await espera();
-  assert.ok(caio.estado.pistas.find((p) => p.id === 'p05').texto);
+  ana.enviar({ tipo: 'compartilhar', pistaId: id }); await espera();
+  assert.equal(caio.estado.pistas.find((p) => p.id === id).texto, undefined);
+  beto.enviar({ tipo: 'compartilhar', pistaId: id }); await espera();
+  assert.ok(caio.estado.pistas.find((p) => p.id === id).texto);
 
-  // confronto: reação para o grupo, sem repetir
-  caio.enviar({ tipo: 'confrontar', suspeitoId: 'marta', pistaId: 'p05' });
-  caio.enviar({ tipo: 'confrontar', suspeitoId: 'marta', pistaId: 'p05' }); await espera();
+  // confronto: resposta para o grupo, sem repetir
+  const suspeito = caso.suspeitos[0].id;
+  caio.enviar({ tipo: 'confrontar', suspeitoId: suspeito, pistaId: id });
+  caio.enviar({ tipo: 'confrontar', suspeitoId: suspeito, pistaId: id }); await espera();
   assert.equal(ana.estado.confrontos.length, 1);
-  assert.match(ana.estado.confrontos[0].resposta, /branco/);
+  assert.equal(ana.estado.confrontos[0].resposta, caso.reacoes[suspeito + ':' + id] || caso.semReacao);
 
   // resposta errada: dá pista de quantas acertou, sem dizer quais
-  ana.enviar({ tipo: 'responder', objetivoId: 'o1', respostas: [1, 0] }); await espera();
+  ana.enviar({ tipo: 'responder', objetivoId: 'o1', respostas: [gabarito(0)[0], 99] }); await espera();
   assert.match(ana.estado.chat.at(-1).texto, /1 de 2/);
-  ana.enviar({ tipo: 'responder', objetivoId: 'o1', respostas: [0, 0] }); await espera();
+  ana.enviar({ tipo: 'responder', objetivoId: 'o1', respostas: [99, 99] }); await espera();
   assert.match(ana.estado.chat.at(-1).texto, /Nada disso/);
 
   // objetivo 2 ainda não pode ser respondido
@@ -112,12 +123,12 @@ const atePista = (fase) => caso.pistas.filter((p) => p.fase <= fase).length;
   assert.match(ana.estado.chat.at(-1).texto, /Dica 1 de 3/);
 
   // gabaritos corretos avançam as fases
-  ana.enviar({ tipo: 'responder', objetivoId: 'o1', respostas: [1, 1] }); await espera();
+  ana.enviar({ tipo: 'responder', objetivoId: 'o1', respostas: gabarito(0) }); await espera();
   assert.equal(ana.estado.objetivo.id, 'o2');
   await explorar(ana);
   assert.equal(ana.estado.pistas.length, atePista(2), 'fase 2 alcançável');
 
-  ana.enviar({ tipo: 'responder', objetivoId: 'o2', respostas: [[0, 1, 2, 3], [4, 5]] }); await espera();
+  ana.enviar({ tipo: 'responder', objetivoId: 'o2', respostas: gabarito(1) }); await espera();
   assert.equal(ana.estado.objetivo.id, 'o3');
   await explorar(ana);
   assert.equal(ana.estado.pistas.length, caso.pistas.length, 'fase 3 alcançável');
@@ -132,16 +143,23 @@ const atePista = (fase) => caso.pistas.filter((p) => p.fase <= fase).length;
   assert.equal(ana.estado.jogadores.length, 3);
 
   // marcas e caderno
-  ana.enviar({ tipo: 'marcar', suspeitoId: 'claudio', status: 'suspeito' });
+  ana.enviar({ tipo: 'marcar', suspeitoId: 'sergio', status: 'suspeito' });
   ana.enviar({ tipo: 'marcar', suspeitoId: 'xxx', status: 'suspeito' });
   ana.enviar({ tipo: 'nota', texto: '<b>teste</b> portão 14h52' });
   await espera();
-  assert.equal(caio2.estado.marcas.claudio, 'suspeito');
+  assert.equal(caio2.estado.marcas.sergio, 'suspeito');
   assert.equal(caio2.estado.caderno[0].texto, 'bteste/b portão 14h52');
   assert.ok(!caio2.estado.caderno[0].texto.includes('<'));
 
+  // grade: marca compartilhada, entrada inválida ignorada
+  ana.enviar({ tipo: 'grade', suspeitoId: 'sergio', itemId: 'lupa', valor: 'v' });
+  ana.enviar({ tipo: 'grade', suspeitoId: 'sergio', itemId: 'nada', valor: 'v' });
+  ana.enviar({ tipo: 'grade', suspeitoId: 'sergio', itemId: 'copo', valor: '<' });
+  await espera();
+  assert.deepEqual(caio2.estado.casas, { 'sergio:lupa': 'v' });
+
   // final
-  ana.enviar({ tipo: 'responder', objetivoId: 'o3', respostas: [5, 1, 1] }); await espera();
+  ana.enviar({ tipo: 'responder', objetivoId: 'o3', respostas: gabarito(2) }); await espera();
   assert.equal(ana.estado.finalizado, true);
   assert.ok(ana.estado.epilogo.texto.length > 0);
   assert.ok(ana.estado.resultado.titulo);

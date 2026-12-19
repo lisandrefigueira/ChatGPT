@@ -2,7 +2,7 @@
 
 Jogo de investigação cooperativo para jogar em família, **cada pessoa no seu celular**. Para 1 a 6 jogadores, uns 60 a 90 minutos.
 
-O primeiro caso é **"O Último Almoço de Domingo"**: um empresário aparece morto depois do almoço de família, e todo mundo tinha um motivo. É uma obra de ficção, com pessoas, empresas e fatos inventados. Foi inspirado apenas em padrões comuns de histórias de herança e fraude em empresa familiar, sem nenhum caso real. Uso familiar, sem fins comerciais.
+O caso atual é **"O Broche da Vovó Celeste"**: na festa de 90 anos, a joia da família some da gaveta. É uma obra de ficção, com pessoas, lugares e fatos inventados. Uso familiar, sem fins comerciais. O primeiro caso ("O Último Almoço de Domingo") está no histórico do Git, commit 38348b9.
 
 ## Como se joga
 
@@ -10,6 +10,7 @@ O primeiro caso é **"O Último Almoço de Domingo"**: um empresário aparece mo
 2. Os outros abrem o mesmo site, digitam o nome e o código (ou tocam no link de convite).
 3. O anfitrião toca em **Começar a investigação**.
 4. Na aba **Casa**, cada um entra num cômodo e vasculha os objetos. Na aba **Suspeitos**, interroga as pessoas e mostra provas. Quem acha uma pista lê em voz alta ou toca em "Enviar para o grupo".
+Na aba **Grade**, o grupo cruza suspeitos, lugares e objetos para descobrir onde cada um estava na hora da troca e com o quê.
 5. Na aba **Investigar** o grupo combina uma teoria e a apresenta ao **Delegado**. Ele diz quantas respostas estão certas, sem dizer quais. Quando acertam, libera coisas novas para achar e o próximo objetivo.
 6. São 3 objetivos. No fim aparece o epílogo, com a pontuação (dicas usadas e teorias erradas).
 

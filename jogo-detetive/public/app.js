@@ -467,6 +467,56 @@
     ];
   }
 
+  // ---------- grade de dedução ----------
+  function abaGrade(e) {
+    const prox = { '': 'x', x: 'v', v: '' };
+    const simbolo = { x: '✗', v: '✓' };
+    return [
+      h('div', { class: 'suave' }, 'Às ' + e.grade.hora + ', cada pessoa estava num lugar, com um objeto. Toquem: ✗ descarta, ✓ confirma. O grupo todo vê.'),
+      ...e.grade.grupos.map((g) =>
+        h(
+          'div',
+          null,
+          h('div', { class: 'fase-titulo' }, g.titulo),
+          h(
+            'table',
+            { class: 'grade' },
+            h(
+              'tr',
+              null,
+              h('th'),
+              g.itens.map((i) => h('th', { title: i.nome }, i.icone))
+            ),
+            e.suspeitos.map((s) =>
+              h(
+                'tr',
+                null,
+                h('th', null, s.nome.replace('Dr. ', '').split(' ')[0]),
+                g.itens.map((i) => {
+                  const v = e.casas[s.id + ':' + i.id] || '';
+                  return h(
+                    'td',
+                    null,
+                    h(
+                      'button',
+                      {
+                        class: 'casa-grade ' + v,
+                        'aria-label': s.nome + ', ' + i.nome + ': ' + (v === 'x' ? 'não' : v === 'v' ? 'sim' : 'em aberto'),
+                        onclick: () => enviar({ tipo: 'grade', suspeitoId: s.id, itemId: i.id, valor: prox[v] }),
+                      },
+                      simbolo[v] || ''
+                    )
+                  );
+                })
+              )
+            )
+          ),
+          h('div', { class: 'suave' }, g.itens.map((i) => i.icone + ' ' + i.nome).join(' · '))
+        )
+      ),
+    ];
+  }
+
   // ---------- suspeitos e interrogatório ----------
   function interrogatorio(e, s) {
     const minhasProvas = e.pistas.filter((p) => pistaVisivel(p));
@@ -664,7 +714,7 @@
         h('textarea', {
           id: 'nota',
           maxlength: '400',
-          placeholder: 'Ex.: Cláudio disse 16h30, mas o portão marca outra hora.',
+          placeholder: 'Ex.: conferir o horário desse depoimento.',
           oninput: (ev) => (S.rascunhoNota = ev.target.value),
         }),
         h(
@@ -722,12 +772,15 @@
       { id: 'casa', ic: '🏠', nome: 'Casa' },
       { id: 'pistas', ic: '🗂️', nome: 'Pistas', badge: S.aba === 'pistas' ? 0 : naoVistas },
       { id: 'suspeitos', ic: '👥', nome: 'Suspeitos' },
+      { id: 'grade', ic: '🧩', nome: 'Grade' },
       { id: 'investigar', ic: '🔍', nome: 'Investigar' },
       { id: 'caderno', ic: '📝', nome: 'Caderno' },
     ];
     const corpo =
       S.aba === 'casa'
         ? abaCasa(e)
+        : S.aba === 'grade'
+        ? abaGrade(e)
         : S.aba === 'pistas'
         ? abaPistas(e)
         : S.aba === 'suspeitos'

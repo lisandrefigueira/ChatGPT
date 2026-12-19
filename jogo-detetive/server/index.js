@@ -55,6 +55,7 @@ function novaSala() {
     vasculhados: {}, // objetoId -> nome de quem vasculhou
     perguntadas: {}, // perguntaId -> nome de quem perguntou
     confrontos: [],
+    grade: {}, // 'suspeito:item' -> 'x' | 'v'
     finalizado: false,
   };
   salas.set(codigo, sala);
@@ -270,6 +271,8 @@ function visao(sala, jogadorId) {
         };
       }),
     confrontos: sala.confrontos,
+    grade: caso.grade,
+    casas: sala.grade,
   };
   if (sala.finalizado) {
     estado.epilogo = caso.epilogo;
@@ -348,6 +351,13 @@ function tratar(ws, ctx, msg) {
       if (!['dividido', 'aberto'].includes(msg.modo)) return;
       sala.modo = msg.modo;
       break;
+    case 'grade': {
+      const suspeitoOk = caso.suspeitos.some((s) => s.id === msg.suspeitoId);
+      const itemOk = caso.grade.grupos.some((g) => g.itens.some((i) => i.id === msg.itemId));
+      if (!suspeitoOk || !itemOk || !['', 'x', 'v'].includes(msg.valor)) return;
+      sala.grade[msg.suspeitoId + ':' + msg.itemId] = msg.valor;
+      break;
+    }
     case 'vasculhar':
       vasculhar(sala, jogador, msg.objetoId);
       break;
