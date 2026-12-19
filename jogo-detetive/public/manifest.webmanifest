@@ -1,0 +1,12 @@
+{
+  "name": "Detetives da Família",
+  "short_name": "Detetives",
+  "description": "Jogo de investigação cooperativo para jogar em família.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14110f",
+  "theme_color": "#14110f",
+  "lang": "pt-BR",
+  "icons": [{ "src": "/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
