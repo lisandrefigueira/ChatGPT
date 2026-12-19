@@ -170,7 +170,7 @@ const objetos = [
   o('tablet', 'terraco', 2, 35, 68, 'Celular na espreguiçadeira', { pista: 'p14' }),
 
   o('painel', 'portao', 3, 24, 52, 'Gravação do portão (liberada)', { pista: 'p15' }),
-  o('nota', 'cozinha', 3, 30, 68, 'Papel atrás dos panos', { pista: 'p16' }),
+  o('nota', 'cozinha', 3, 14, 46, 'Papel atrás dos panos', { pista: 'p16' }),
   o('fundo', 'escritorio', 3, 52, 84, 'Fundo da gaveta', { pista: 'p17' }),
   o('bolsa', 'hall', 3, 48, 74, 'Bolsa de festa', { pista: 'p19' }),
 ];

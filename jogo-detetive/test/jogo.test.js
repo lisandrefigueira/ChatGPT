@@ -194,6 +194,15 @@ const atePista = (fase) => caso.pistas.filter((p) => p.fase <= fase).length;
   intruso.enviar({ tipo: 'entrar', codigo: solo.estado.codigo, nome: 'Intruso' }); await espera();
   assert.ok(intruso.erros.some((e) => /já começou/.test(e)));
 
+  // pontos tocáveis do mesmo cômodo não podem ficar um em cima do outro (cena 360x240)
+  for (const a of caso.objetos) {
+    for (const b of caso.objetos) {
+      if (a.id < b.id && a.comodo === b.comodo) {
+        assert.ok(Math.hypot(a.x - b.x, ((a.y - b.y) * 2) / 3) >= 10, 'pontos sobrepostos: ' + a.id + ' e ' + b.id);
+      }
+    }
+  }
+
   console.log('OK: todos os testes passaram');
   process.exit(0);
 })().catch((e) => { console.error('FALHOU:', e); process.exit(1); });
