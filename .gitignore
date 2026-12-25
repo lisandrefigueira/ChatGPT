@@ -33,3 +33,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Build leftovers from the ManualCam app, which now lives in its own
+# repository: https://github.com/lisandrefigueira/manualcam
+manualcam/
